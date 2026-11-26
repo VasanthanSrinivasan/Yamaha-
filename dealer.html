@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dealer Network | Yamaha Motor India</title>
+
+    <!-- Keep your existing project stylesheet for the header/footer. -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- This was missing in the original file, so the footer social icons were blank. -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --dealer-blue: #071a78;
+        --dealer-blue-deep: #04104d;
+        --dealer-blue-soft: #eef3ff;
+        --dealer-red: #e30613;
+        --dealer-text: #172033;
+        --dealer-muted: #667085;
+        --dealer-white: #ffffff;
+        --dealer-border: #e4e8f0;
+        --dealer-shadow: 0 18px 50px rgba(9, 25, 76, 0.12);
+        --dealer-radius: 18px;
+      }
+
+      .dealer-page,
+      .dealer-page * {
+        box-sizing: border-box;
+      }
+
+      .dealer-page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        color: var(--dealer-text);
+        background: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      /* =========================
+       HERO
+       ========================= */
+      .dealer-hero {
+        position: relative;
+        min-height: 610px;
+        padding: 96px 5vw 82px;
+        display: flex;
+        align-items: center;
+        isolation: isolate;
+        color: var(--dealer-white);
+        background:
+          linear-gradient(
+            100deg,
+            rgba(3, 12, 70, 0.97) 0%,
+            rgba(5, 22, 111, 0.91) 52%,
+            rgba(6, 18, 92, 0.68) 100%
+          ),
+          url("https://www.yamaha-motor-india.com/theme/v4/images/Dealers/blue-square-img.webp?v=5")
+            center / cover no-repeat;
+      }
+
+      .dealer-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.42;
+        background:
+          radial-gradient(
+            circle at 78% 28%,
+            rgba(255, 255, 255, 0.16),
+            transparent 26%
+          ),
+          linear-gradient(
+            135deg,
+            transparent 0 60%,
+            rgba(255, 255, 255, 0.035) 60% 61%,
+            transparent 61%
+          );
+        pointer-events: none;
+      }
+
+      .dealer-hero__overlay {
+        display: none;
+      }
+
+      .dealer-hero__content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      .dealer-hero h1 {
+        max-width: 850px;
+        margin: 0 0 18px;
+        color: #fff;
+        font-size: clamp(42px, 5.2vw, 76px);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -2.8px;
+        text-transform: uppercase;
+      }
+
+      .dealer-hero p {
+        max-width: 680px;
+        margin: 0 0 48px;
+        color: rgba(255, 255, 255, 0.86);
+        font-size: clamp(17px, 1.55vw, 22px);
+        line-height: 1.65;
+      }
+
+      .dealer-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 1180px;
+      }
+
+      .dealer-card {
+        min-width: 0;
+        height: 225px;
+        padding: 0;
+        overflow: hidden;
+        position: relative;
+        display: block;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: var(--dealer-radius);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 16px 35px rgba(0, 0, 0, 0.16);
+        backdrop-filter: blur(8px);
+        transition:
+          transform 0.28s ease,
+          box-shadow 0.28s ease,
+          border-color 0.28s ease;
+      }
+
+      .dealer-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 255, 255, 0.45);
+        box-shadow: 0 24px 42px rgba(0, 0, 0, 0.24);
+      }
+
+      .dealer-card__image {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+        background: #08134d;
+        border-radius: 0;
+      }
+
+      .dealer-card__image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.04) 25%,
+          rgba(2, 7, 39, 0.84) 100%
+        );
+      }
+
+      .dealer-card__image::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 58px;
+        height: 4px;
+        z-index: 3;
+        background: var(--dealer-red);
+      }
+
+      .dealer-card__image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+      }
+
+      .dealer-card:hover .dealer-card__image img {
+        transform: scale(1.06);
+      }
+
+      .dealer-card h3 {
+        position: absolute;
+        left: 22px;
+        right: 16px;
+        bottom: 20px;
+        z-index: 4;
+        margin: 0;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.2px;
+      }
+
+      /* =========================
+       LOCATOR
+       ========================= */
+      .dealer-locator {
+        position: relative;
+        padding: 88px 5vw 94px;
+        color: var(--dealer-text);
+        background:
+          radial-gradient(circle at 10% 0%, #f3f6ff 0, transparent 32%), #fff;
+      }
+
+      .dealer-locator__inner {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      .dealer-locator h2 {
+        max-width: 720px;
+        margin: 0 auto 12px;
+        color: var(--dealer-blue-deep);
+        text-align: center;
+        font-size: clamp(31px, 3.3vw, 46px);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -1.4px;
+      }
+
+      .dealer-locator h2::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 4px;
+        margin: 20px auto 0;
+        background: var(--dealer-red);
+      }
+
+      .dealer-locator__inner::before {
+        content: "DEALER LOCATOR";
+        display: block;
+        margin-bottom: 8px;
+        color: var(--dealer-red);
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2.4px;
+      }
+
+      .dealer-selects {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        margin-top: 42px;
+      }
+
+      .dealer-selects select {
+        width: 100%;
+        height: 62px;
+        padding: 0 48px 0 20px;
+        border: 1px solid var(--dealer-border);
+        border-radius: 10px;
+        outline: none;
+        color: var(--dealer-text);
+        background-color: #fff;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(17, 31, 73, 0.05);
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, #596273 50%),
+          linear-gradient(135deg, #596273 50%, transparent 50%);
+        background-position:
+          calc(100% - 22px) 26px,
+          calc(100% - 16px) 26px;
+        background-size:
+          6px 6px,
+          6px 6px;
+        background-repeat: no-repeat;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .dealer-selects select:hover {
+        border-color: #b7c0d2;
+      }
+
+      .dealer-selects select:focus {
+        border-color: var(--dealer-blue);
+        box-shadow: 0 0 0 4px rgba(7, 26, 120, 0.1);
+      }
+
+      .dealer-selects select:disabled {
+        color: #98a1b2;
+        background-color: #f6f7fa;
+        cursor: not-allowed;
+        opacity: 0.9;
+      }
+
+      .dealer-result {
+        min-height: 82px;
+        margin-top: 20px;
+        padding: 21px 24px;
+        display: flex;
+        align-items: center;
+        border: 1px solid #dce4f5;
+        border-left: 4px solid var(--dealer-red);
+        border-radius: 10px;
+        color: #344054;
+        background: var(--dealer-blue-soft);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.55;
+        box-shadow: 0 8px 25px rgba(15, 35, 85, 0.06);
+      }
+
+      /* =========================
+       BLUE SQUARE FEATURE
+       ========================= */
+      .blue-square-ref {
+        min-height: 560px;
+        display: grid;
+        grid-template-columns: 52% 48%;
+        background: #04104d;
+        color: #fff;
+      }
+
+      .blue-square-ref__image {
+        min-height: 560px;
+        overflow: hidden;
+        position: relative;
+        background: #071044;
+      }
+
+      .blue-square-ref__image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.8s ease;
+      }
+
+      /* Original image color - no overlay */
+      .blue-square-ref__image::after {
+        display: none;
+        content: none;
+      }
+
+      .blue-square-ref:hover .blue-square-ref__image img {
+        transform: scale(1.025);
+      }
+
+      .blue-square-ref__content {
+        min-height: 560px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 70px 70px;
+        background: #04104d;
+      }
+
+      .blue-square-ref__content h2 {
+        margin: 0 0 20px;
+        font-size: 42px;
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+      }
+
+      .blue-square-ref__content p {
+        margin: 0 0 28px;
+        max-width: 520px;
+        font-size: 17px;
+        line-height: 1.75;
+        color: #ffffff;
+      }
+
+      .blue-square-ref__content .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        min-height: 48px;
+        padding: 0 28px;
+        background: #e30613;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border: 2px solid #e30613;
+        transition:
+          background 0.3s ease,
+          border-color 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .blue-square-ref__content .btn:hover {
+        background: #ffffff;
+        border-color: #ffffff;
+        color: #04104d;
+        transform: translateY(-2px);
+      }
+
+      /* Tablet */
+      @media (max-width: 900px) {
+        .blue-square-ref {
+          grid-template-columns: 1fr;
+        }
+
+        .blue-square-ref__image {
+          min-height: 460px;
+        }
+
+        .blue-square-ref__content {
+          min-height: auto;
+          padding: 55px 40px;
+        }
+
+        .blue-square-ref__content h2 {
+          font-size: 36px;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 600px) {
+        .blue-square-ref__image {
+          min-height: 320px;
+        }
+
+        .blue-square-ref__content {
+          padding: 40px 24px;
+        }
+
+        .blue-square-ref__content h2 {
+          font-size: 30px;
+        }
+
+        .blue-square-ref__content p {
+          font-size: 15px;
+          line-height: 1.65;
+        }
+
+        .blue-square-ref__content .btn {
+          width: 100%;
+        }
+      }
+
+      .blue-square-ref__content {
+        position: relative;
+        min-width: 0;
+        padding: 86px 8%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        background: linear-gradient(
+          145deg,
+          #06115a 0%,
+          #071b78 62%,
+          #0b278e 100%
+        );
+      }
+
+      .blue-square-ref__content::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        right: -110px;
+        bottom: -120px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 34px rgba(255, 255, 255, 0.025),
+          0 0 0 68px rgba(255, 255, 255, 0.02);
+      }
+
+      .blue-square-ref__outline {
+        position: absolute;
+        top: 40px;
+        left: 8%;
+        white-space: nowrap;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+        font-size: clamp(52px, 6vw, 105px);
+        font-weight: 900;
+        letter-spacing: -5px;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .blue-square-ref__content h2 {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 24px;
+        color: #fff;
+        font-size: clamp(44px, 5vw, 74px);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -2.8px;
+      }
+
+      .blue-square-ref__content h2::before {
+        content: "";
+        display: block;
+        width: 52px;
+        height: 4px;
+        margin-bottom: 22px;
+        background: var(--dealer-red);
+      }
+
+      .blue-square-ref__content p {
+        position: relative;
+        z-index: 1;
+        max-width: 620px;
+        margin: 0 0 34px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .blue-square-ref__content button {
+        position: relative;
+        z-index: 2;
+        width: fit-content;
+        min-width: 210px;
+        min-height: 54px;
+        border: 0;
+        border-radius: 6px;
+        padding: 15px 26px;
+        color: #fff;
+        background: var(--dealer-red);
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .blue-square-ref__content button:hover {
+        transform: translateY(-2px);
+        background: #c90010;
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.24);
+      }
+
+      .blue-square-ref__content button:focus-visible {
+        outline: 3px solid rgba(255, 255, 255, 0.65);
+        outline-offset: 3px;
+      }
+
+      /* =========================
+       TOP BUTTON
+       ========================= */
+      .floating {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 9999;
+      }
+
+      .floating button {
+        min-width: 52px;
+        height: 44px;
+        border: 1px solid #dfe4ec;
+        border-radius: 22px;
+        padding: 0 17px;
+        color: #172033;
+        background: rgba(255, 255, 255, 0.96);
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(8px);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .floating button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      }
+
+      /* =========================
+       RESPONSIVE
+       ========================= */
+      @media (max-width: 1100px) {
+        .dealer-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          max-width: 820px;
+        }
+
+        .blue-square-ref {
+          grid-template-columns: 1fr;
+        }
+
+        .blue-square-ref__image,
+        .blue-square-ref__content {
+          min-height: 430px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .dealer-hero {
+          min-height: auto;
+          padding: 70px 24px 62px;
+        }
+
+        .dealer-hero h1 {
+          letter-spacing: -1.8px;
+        }
+
+        .dealer-cards,
+        .dealer-selects {
+          grid-template-columns: 1fr;
+        }
+
+        .dealer-card {
+          height: 205px;
+        }
+
+        .dealer-locator {
+          padding: 68px 24px 72px;
+        }
+
+        .dealer-selects {
+          margin-top: 32px;
+        }
+
+        .dealer-selects select {
+          height: 60px;
+        }
+
+        .blue-square-ref__content {
+          padding: 64px 24px;
+        }
+
+        .blue-square-ref__outline {
+          left: 24px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .dealer-hero {
+          padding: 58px 18px 48px;
+        }
+
+        .dealer-hero h1 {
+          font-size: 42px;
+          letter-spacing: -1.2px;
+        }
+
+        .dealer-hero p {
+          margin-bottom: 34px;
+          font-size: 16px;
+        }
+
+        .dealer-card {
+          height: 190px;
+        }
+
+        .dealer-card h3 {
+          left: 18px;
+          bottom: 17px;
+          font-size: 18px;
+        }
+
+        .dealer-locator {
+          padding: 58px 18px 64px;
+        }
+
+        .dealer-locator h2 {
+          font-size: 30px;
+        }
+
+        .dealer-result {
+          min-height: 76px;
+          padding: 18px;
+          font-size: 14px;
+        }
+
+        .blue-square-ref__image,
+        .blue-square-ref__content {
+          min-height: 390px;
+        }
+
+        .blue-square-ref__content h2 {
+          font-size: 44px;
+        }
+
+        .blue-square-ref__content p {
+          font-size: 16px;
+        }
+
+        .floating {
+          right: 12px;
+          bottom: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dealer-card,
+        .dealer-card__image img,
+        .blue-square-ref__image img,
+        .blue-square-ref__content button,
+        .floating button {
+          transition: none;
+        }
+
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+    <main class="dealer-page">
+      <!-- HERO / DEALER CATEGORIES -->
+      <section class="dealer-hero">
+        <div class="dealer-hero__overlay"></div>
+
+        <div class="dealer-hero__content">
+          <h1>YAMAHA NEAR YOU</h1>
+          <p>
+            Locate your nearest Yamaha dealer for a convenient biking
+            experience.
+          </p>
+
+          <div class="dealer-cards">
+            <article class="dealer-card">
+              <div class="dealer-card__image">
+                <h3>Blue Square</h3>
+                <img src="images/B1.webp" alt="Yamaha Blue Square" />
+              </div>
+            </article>
+
+            <article class="dealer-card">
+              <div class="dealer-card__image">
+                <h3>Sales</h3>
+                <img src="images/B2.webp" alt="Yamaha Sales" />
+              </div>
+            </article>
+
+            <article class="dealer-card">
+              <div class="dealer-card__image">
+                <h3>Service Center</h3>
+                <img src="images/service.png" alt="Yamaha Service Center" />
+              </div>
+            </article>
+
+            <article class="dealer-card">
+              <div class="dealer-card__image">
+                <h3>Spare Parts</h3>
+                <img src="images/B4.png" alt="Yamaha Spare Parts" />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEALER LOCATOR -->
+      <section class="dealer-locator" id="locator">
+        <div class="dealer-locator__inner">
+          <h2>Select the service you wish to explore</h2>
+
+          <div class="dealer-selects">
+            <select id="service" aria-label="Select service">
+              <option value="Blue Square">Blue Square</option>
+              <option value="Sales">Sales</option>
+              <option value="Service Center">Service Center</option>
+              <option value="Spare Parts">Spare Parts</option>
+            </select>
+
+            <select id="state" aria-label="Select state">
+              <option value="">-- State --</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Assam">Assam</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Jammu-Kashmir">Jammu-Kashmir</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Orissa">Orissa</option>
+              <option value="Puducherry">Puducherry</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Sikkim">Sikkim</option>
+              <option value="Tamilnadu">Tamilnadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="West Bengal">West Bengal</option>
+            </select>
+
+            <select id="city" aria-label="Select city">
+              <option value="">-- City --</option>
+            </select>
+          </div>
+
+          <div class="dealer-result" id="result">
+            Choose a state and city to view the selected Yamaha dealer category.
+          </div>
+        </div>
+      </section>
+
+      <!-- BLUE SQUARE -->
+      <section class="blue-square-ref">
+        <div class="blue-square-ref__image">
+          <img
+            src="images/blue-square-img.webp"
+            alt="Yamaha Blue Square dealership"
+          />
+        </div>
+
+        <div class="blue-square-ref__content">
+          <div class="blue-square-ref__outline">BLUE SQUARE</div>
+          <h2>BLUE SQUARE</h2>
+          <p>
+            "Blue Square" blends Yamaha's global motorsports legacy with a
+            one-stop buying experience.
+          </p>
+          <button
+            type="button"
+            onclick="
+              document
+                .getElementById('locator')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Find A Blue Square
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="yamaha-footer">
+      <!-- BLUE DIAGONAL BACKGROUND -->
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- ==============================
+             COLUMN 1 - COMPANY
+        =============================== -->
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <!--
+                IMPORTANT:
+                Use the SAME SILVER/BLUE BIKE PNG from your reference.
+                Your current images/R1.png is the red bike.
+            -->
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 2 - MOTORCYCLES
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 3
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 4
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 5
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <!-- SOCIAL -->
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         CONTACT BAR
+    =============================== -->
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+          <span>Toll Free</span>
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         BOTTOM BAR
+    =============================== -->
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="floating">
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        ↑ Top
+      </button>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const serviceSelect = document.getElementById("service");
+        const stateSelect = document.getElementById("state");
+        const citySelect = document.getElementById("city");
+        const resultMessage = document.getElementById("result");
+
+        const citiesByState = {
+          "Andhra Pradesh": [
+            "Vijayawada",
+            "Visakhapatnam",
+            "Tirupati",
+            "Guntur",
+          ],
+          "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Tawang"],
+          Assam: ["Guwahati", "Dibrugarh", "Silchar"],
+          Bihar: ["Patna", "Gaya", "Muzaffarpur"],
+          Chandigarh: ["Chandigarh"],
+          Chhattisgarh: ["Raipur", "Bhilai", "Bilaspur"],
+          Delhi: ["New Delhi", "Delhi"],
+          Goa: ["Panaji", "Margao", "Vasco da Gama"],
+          Gujarat: ["Ahmedabad", "Surat", "Vadodara", "Rajkot"],
+          Haryana: ["Gurugram", "Faridabad", "Panipat", "Hisar"],
+          "Himachal Pradesh": ["Shimla", "Dharamshala", "Solan"],
+          "Jammu-Kashmir": ["Jammu", "Srinagar", "Anantnag"],
+          Jharkhand: ["Ranchi", "Jamshedpur", "Dhanbad"],
+          Karnataka: [
+            "Bengaluru",
+            "Mysuru",
+            "Mangaluru",
+            "Hubballi",
+            "Belagavi",
+          ],
+          Kerala: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"],
+          Maharashtra: ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad"],
+          Manipur: ["Imphal", "Thoubal"],
+          Meghalaya: ["Shillong", "Tura"],
+          Mizoram: ["Aizawl", "Lunglei"],
+          Nagaland: ["Kohima", "Dimapur"],
+          Orissa: ["Bhubaneswar", "Cuttack", "Rourkela"],
+          Puducherry: ["Puducherry", "Karaikal"],
+          Punjab: ["Ludhiana", "Amritsar", "Jalandhar", "Patiala"],
+          Rajasthan: ["Jaipur", "Jodhpur", "Udaipur", "Kota"],
+          Sikkim: ["Gangtok"],
+          Tamilnadu: [
+            "Arakkonam",
+            "Ariyalur",
+            "Attur",
+            "Chengalpet",
+            "Chennai",
+            "Coimbatore",
+            "Cuddalore",
+            "Dharmapuri",
+            "Dindigul",
+            "Erode",
+            "Gobichettipalayam",
+            "Gudiyatham",
+            "Guduvanchery",
+            "Harur",
+            "Kallakurichi",
+            "Kanchipuram",
+            "Karaikudi",
+            "Madurai",
+            "Marthandam",
+            "Mayiladuthurai",
+            "Mettupalayam",
+            "Nagapattinam",
+            "Nagercoil",
+            "Namakkal",
+            "Palani",
+            "Palladam",
+            "Perambalur",
+            "Pollachi",
+            "Pudukkottai",
+            "Ramanathapuram",
+            "Rasipuram",
+            "Salem",
+            "Sivakasi",
+            "Tenkasi",
+            "Thanjavur",
+            "Theni",
+            "Thiruvallur",
+            "Thiruvannamalai",
+            "Thiruvarur",
+            "Thuckalay",
+            "Tirunelveli",
+            "Tirupattur",
+            "Tirupur",
+            "Trichy",
+            "Tuticorin",
+            "Vellore",
+            "Villupuram",
+            "Virudhnagar",
+          ],
+          Telangana: ["Hyderabad", "Warangal", "Nizamabad"],
+          Tripura: ["Agartala", "Udaipur"],
+          "Uttar Pradesh": ["Lucknow", "Kanpur", "Noida", "Agra", "Varanasi"],
+          Uttarakhand: ["Dehradun", "Haridwar", "Haldwani"],
+          "West Bengal": ["Kolkata", "Siliguri", "Durgapur", "Asansol"],
+        };
+
+        function resetCity() {
+          citySelect.innerHTML = '<option value="">-- City --</option>';
+          citySelect.disabled = true;
+        }
+
+        function loadCities() {
+          const state = stateSelect.value;
+          const cities = citiesByState[state] || [];
+
+          resetCity();
+
+          cities.forEach(function (cityName) {
+            const option = document.createElement("option");
+            option.value = cityName;
+            option.textContent = cityName;
+            citySelect.appendChild(option);
+          });
+
+          citySelect.disabled = cities.length === 0;
+          updateResult();
+        }
+
+        function updateResult() {
+          const service = serviceSelect.value;
+          const state = stateSelect.value;
+          const city = citySelect.value;
+
+          if (!state) {
+            resultMessage.textContent =
+              "Choose a state and city to view the selected Yamaha dealer category.";
+            return;
+          }
+
+          if (!city) {
+            resultMessage.textContent =
+              service + " selected for " + state + ". Please choose a city.";
+            return;
+          }
+
+          resultMessage.textContent =
+            service +
+            " selected — showing Yamaha dealer locations for " +
+            city +
+            ", " +
+            state +
+            ".";
+        }
+
+        stateSelect.addEventListener("change", loadCities);
+        citySelect.addEventListener("change", updateResult);
+        serviceSelect.addEventListener("change", updateResult);
+
+        // Also expose these functions for easy testing from the browser console.
+        window.loadDealerCities = loadCities;
+        window.updateDealerResult = updateResult;
+      });
+
+      const navMenuToggle = document.getElementById("navMenuToggle");
+      const navPages = document.getElementById("navPages");
+      const navOverlay = document.getElementById("navOverlay");
+      const navClose = document.getElementById("navClose");
+
+      navMenuToggle.addEventListener("click", function () {
+        navPages.classList.add("open");
+        navOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeNavMenu() {
+        navPages.classList.remove("open");
+        navOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      navClose.addEventListener("click", closeNavMenu);
+
+      navOverlay.addEventListener("click", closeNavMenu);
+
+      navPages.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeNavMenu);
+      });
+    </script>
+  </body>
+</html>

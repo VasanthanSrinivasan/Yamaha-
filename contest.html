@@ -1,0 +1,1863 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yamaha XSR 155 Customization Contest</title>
+
+    <!-- Shared Yamaha navbar/footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome for footer icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* =========================================================
+       CONTEST PAGE
+       ========================================================= */
+
+      .contest-page,
+      .contest-page * {
+        box-sizing: border-box;
+      }
+
+      .contest-page {
+        width: 100%;
+        overflow: hidden;
+
+        color: #ffffff;
+        background: #000000;
+
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      /* =========================================================
+       COMMON
+       ========================================================= */
+
+      .contest-container {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+
+      .contest-section {
+        padding: 100px 5vw;
+        background: #000000;
+      }
+
+      .contest-section-title {
+        margin: 0;
+
+        color: #69c9ce;
+
+        font-size: clamp(48px, 5vw, 82px);
+        font-weight: 900;
+
+        line-height: 0.9;
+        letter-spacing: -2px;
+
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .contest-section-subtitle {
+        max-width: 900px;
+        margin: 20px auto 0;
+
+        color: #eeeeee;
+
+        font-size: 18px;
+        line-height: 1.7;
+
+        text-align: center;
+      }
+
+      /* =========================================================
+       FIXED CLICK NOW
+       ========================================================= */
+
+      .contest-click-now {
+        position: fixed;
+
+        top: 46%;
+        right: 0;
+
+        z-index: 9999;
+
+        width: 45px;
+        height: 118px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #ffffff;
+        background: #061be6;
+
+        border-radius: 6px 0 0 6px;
+
+        text-decoration: none;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      }
+
+      .contest-click-now:hover {
+        background: #0017bf;
+      }
+
+      /* =========================================================
+       CONTEST SUB NAV
+       ========================================================= */
+
+      .contest-subnav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        gap: 32px;
+
+        padding: 12px 28px;
+
+        background: rgba(0, 0, 0, 0.9);
+
+        border-bottom: 1px solid rgba(105, 201, 206, 0.16);
+
+        backdrop-filter: blur(10px);
+      }
+
+      .contest-subnav a {
+        color: #ffffff;
+
+        text-decoration: none;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        transition: color 0.2s ease;
+      }
+
+      .contest-subnav a:hover,
+      .contest-subnav a.active {
+        color: #69c9ce;
+      }
+
+      /* =========================================================
+       HERO
+       ========================================================= */
+
+      .contest-hero {
+        position: relative;
+
+        min-height: 760px;
+
+        overflow: hidden;
+
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.16)),
+          url("images/contest-hero.jpg") center / cover no-repeat;
+      }
+
+      .contest-hero::after {
+        content: "";
+
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        height: 170px;
+
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.98), transparent);
+
+        pointer-events: none;
+      }
+
+      .contest-hero-inner {
+        position: relative;
+        z-index: 2;
+
+        width: 100%;
+        max-width: 1560px;
+
+        min-height: 760px;
+
+        margin: 0 auto;
+
+        padding: 48px 38px 55px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .contest-hero-title {
+        max-width: 1150px;
+
+        margin: 0 auto;
+
+        color: #ffffff;
+
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+        font-size: clamp(40px, 4.4vw, 68px);
+        font-weight: 900;
+
+        line-height: 0.94;
+
+        text-align: center;
+        text-transform: uppercase;
+
+        letter-spacing: 0.5px;
+
+        text-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+      }
+
+      .contest-hero-bottom {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr) 245px;
+
+        gap: 28px;
+        align-items: end;
+      }
+
+      /* =========================================================
+       THEME MINI CARDS
+       ========================================================= */
+
+      .contest-mini-themes {
+        display: flex;
+        flex-direction: column;
+
+        gap: 14px;
+      }
+
+      .contest-mini-theme {
+        width: 176px;
+        padding: 7px;
+
+        background: #ffffff;
+
+        box-shadow: 0 15px 28px rgba(0, 0, 0, 0.32);
+      }
+
+      .contest-mini-theme:nth-child(1) {
+        transform: rotate(-7deg);
+      }
+
+      .contest-mini-theme:nth-child(2) {
+        transform: rotate(4deg);
+      }
+
+      .contest-mini-theme:nth-child(3) {
+        transform: rotate(-4deg);
+      }
+
+      .contest-mini-theme img {
+        width: 100%;
+        height: 156px;
+
+        display: block;
+
+        object-fit: cover;
+      }
+
+      .contest-mini-theme span {
+        display: block;
+
+        padding: 7px 4px 3px;
+
+        color: #111111;
+
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+        font-size: 12px;
+
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      /* =========================================================
+       HERO BIKE
+       ========================================================= */
+
+      .contest-hero-bike-area {
+        position: relative;
+
+        min-height: 475px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .contest-hero-bike {
+        width: min(840px, 100%);
+
+        display: block;
+
+        object-fit: contain;
+
+        filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.48));
+      }
+
+      .contest-scroll-button {
+        position: absolute;
+
+        left: 50%;
+        bottom: 0;
+
+        width: min(570px, 90%);
+
+        transform: translateX(-50%);
+
+        padding: 18px 24px;
+
+        color: #ffffff;
+
+        background: rgba(75, 148, 150, 0.92);
+
+        border: 2px solid #111111;
+
+        text-decoration: none;
+
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+        font-size: 18px;
+
+        text-align: center;
+        text-transform: uppercase;
+
+        letter-spacing: 1px;
+      }
+
+      .contest-scroll-button:hover {
+        background: #62b9bc;
+      }
+
+      /* =========================================================
+       HERO PRIZES
+       ========================================================= */
+
+      .contest-prizes {
+        align-self: stretch;
+
+        padding: 32px 18px 22px;
+
+        color: #ffffff;
+
+        background: rgba(86, 49, 27, 0.76);
+
+        backdrop-filter: blur(5px);
+
+        text-align: center;
+      }
+
+      .contest-prizes h2 {
+        margin: 0 0 18px;
+
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+        font-size: 27px;
+        font-weight: 700;
+
+        line-height: 1.05;
+        text-transform: uppercase;
+      }
+
+      .contest-prize {
+        padding: 15px 0;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.72);
+      }
+
+      .contest-prize img {
+        width: 115px;
+        height: 98px;
+
+        display: block;
+
+        margin: 0 auto 7px;
+
+        object-fit: contain;
+      }
+
+      .contest-prize span {
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+        font-size: 16px;
+
+        text-transform: uppercase;
+      }
+
+      /* =========================================================
+       ABOUT CONTEST
+       ========================================================= */
+
+      .contest-about {
+        padding: 95px 5vw 115px;
+
+        background: #000000;
+      }
+
+      .contest-about-grid {
+        max-width: 1240px;
+
+        margin: 48px auto 0;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        gap: 55px;
+
+        align-items: center;
+      }
+
+      .contest-about-image {
+        overflow: hidden;
+
+        border: 1px solid rgba(105, 201, 206, 0.3);
+      }
+
+      .contest-about-image img {
+        width: 100%;
+        height: 510px;
+
+        display: block;
+
+        object-fit: cover;
+      }
+
+      .contest-about-copy p {
+        margin: 0 0 27px;
+
+        color: #f0f0f0;
+
+        font-size: 18px;
+        line-height: 1.85;
+      }
+
+      .contest-about-copy strong {
+        color: #69c9ce;
+      }
+
+      /* =========================================================
+       GRATIFICATION
+       ========================================================= */
+
+      .contest-gratification {
+        padding: 90px 5vw 105px;
+
+        background:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(54, 122, 128, 0.14),
+            transparent 42%
+          ),
+          #000000;
+      }
+
+      .contest-merch-box {
+        max-width: 1080px;
+
+        margin: 48px auto 0;
+
+        padding: 46px 42px 55px;
+
+        border: 1px solid rgba(105, 201, 206, 0.9);
+
+        border-radius: 0 0 28px 28px;
+
+        box-shadow:
+          0 0 24px rgba(83, 190, 194, 0.22),
+          inset 0 -25px 65px rgba(255, 255, 255, 0.025);
+      }
+
+      .contest-merch-heading {
+        margin: 0 0 42px;
+
+        color: #69c9ce;
+
+        font-size: 21px;
+
+        text-align: center;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+      }
+
+      .contest-merch-items {
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 34px;
+      }
+
+      .contest-merch-item {
+        text-align: center;
+      }
+
+      .contest-merch-item img {
+        width: 100%;
+        height: 285px;
+
+        display: block;
+
+        object-fit: contain;
+      }
+
+      .contest-merch-item h3 {
+        margin: 17px 0 0;
+
+        color: #ffffff;
+
+        font-family: "Courier New", Courier, monospace;
+
+        font-size: 20px;
+        font-weight: 400;
+
+        text-transform: uppercase;
+      }
+
+      /* =========================================================
+       THEMES
+       ========================================================= */
+
+      .contest-themes {
+        padding: 95px 5vw 105px;
+
+        background: #000000;
+      }
+
+      .contest-theme-slider {
+        max-width: 1120px;
+
+        margin: 65px auto 0;
+      }
+
+      .contest-theme-track {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 24px;
+      }
+
+      .contest-theme-slide {
+        position: relative;
+
+        flex: 0 0 67%;
+
+        height: 395px;
+
+        overflow: hidden;
+
+        border-radius: 14px;
+
+        background: #111111;
+
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease,
+          filter 0.35s ease;
+      }
+
+      .contest-theme-slide.side {
+        flex-basis: 33%;
+
+        opacity: 0.42;
+
+        filter: brightness(0.58);
+      }
+
+      .contest-theme-slide img {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        object-fit: cover;
+      }
+
+      .contest-theme-slide::after {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+          180deg,
+          transparent 28%,
+          rgba(0, 0, 0, 0.84)
+        );
+      }
+
+      .contest-theme-content {
+        position: absolute;
+
+        left: 36px;
+        right: 36px;
+        bottom: 27px;
+
+        z-index: 2;
+      }
+
+      .contest-theme-content h3 {
+        margin: 0 0 9px;
+
+        color: #ffffff;
+
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+
+        font-size: 31px;
+
+        text-transform: uppercase;
+      }
+
+      .contest-theme-content p {
+        margin: 0;
+
+        color: #eeeeee;
+
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .contest-slider-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 14px;
+
+        margin-top: 26px;
+      }
+
+      .contest-slider-button {
+        width: 58px;
+        height: 58px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 0;
+        border-radius: 50%;
+
+        color: #111111;
+        background: #ffffff;
+
+        font-size: 24px;
+
+        cursor: pointer;
+
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .contest-slider-button:hover {
+        background: #69c9ce;
+
+        transform: translateY(-2px);
+      }
+
+      /* =========================================================
+       FAQ
+       ========================================================= */
+
+      .contest-faq {
+        padding: 88px 5vw 115px;
+
+        background: #000000;
+      }
+
+      .contest-faq-list {
+        max-width: 1160px;
+
+        margin: 52px auto 0;
+      }
+
+      .contest-faq-item {
+        border-bottom: 1px solid #3fa9ad;
+      }
+
+      .contest-faq-question {
+        width: 100%;
+
+        padding: 24px 16px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        border: 0;
+
+        color: #69c9ce;
+
+        background: transparent;
+
+        font-size: 18px;
+        font-weight: 700;
+
+        text-align: left;
+
+        cursor: pointer;
+      }
+
+      .contest-faq-question:hover {
+        color: #8be2e5;
+      }
+
+      .contest-faq-icon {
+        font-size: 18px;
+
+        transition: transform 0.25s ease;
+      }
+
+      .contest-faq-answer {
+        max-height: 0;
+
+        overflow: hidden;
+
+        transition: max-height 0.35s ease;
+      }
+
+      .contest-faq-answer-inner {
+        padding: 0 16px 28px;
+
+        color: #eeeeee;
+
+        font-size: 17px;
+
+        line-height: 1.75;
+      }
+
+      .contest-faq-answer-inner ol,
+      .contest-faq-answer-inner ul {
+        margin: 8px 0 0;
+        padding-left: 22px;
+      }
+
+      .contest-faq-answer-inner li {
+        margin-bottom: 7px;
+      }
+
+      .contest-faq-item.active .contest-faq-icon {
+        transform: rotate(180deg);
+      }
+
+      /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+      @media (max-width: 1100px) {
+        .contest-hero-bottom {
+          grid-template-columns: 150px minmax(0, 1fr) 190px;
+        }
+
+        .contest-hero-bike {
+          width: 700px;
+        }
+
+        .contest-about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contest-about-image img {
+          height: 420px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .contest-click-now {
+          width: 40px;
+          height: 105px;
+
+          font-size: 12px;
+        }
+
+        .contest-subnav {
+          justify-content: flex-start;
+
+          gap: 20px;
+
+          overflow-x: auto;
+
+          white-space: nowrap;
+        }
+
+        .contest-hero {
+          min-height: 820px;
+        }
+
+        .contest-hero-inner {
+          min-height: 820px;
+
+          padding: 35px 20px 42px;
+        }
+
+        .contest-hero-title {
+          font-size: 42px;
+        }
+
+        .contest-hero-bottom {
+          grid-template-columns: 1fr;
+
+          gap: 20px;
+        }
+
+        .contest-mini-themes {
+          display: none;
+        }
+
+        .contest-hero-bike-area {
+          min-height: 440px;
+        }
+
+        .contest-hero-bike {
+          width: 100%;
+        }
+
+        .contest-prizes {
+          width: 100%;
+        }
+
+        .contest-about {
+          padding: 70px 20px 80px;
+        }
+
+        .contest-about-grid {
+          gap: 30px;
+        }
+
+        .contest-about-image img {
+          height: 330px;
+        }
+
+        .contest-about-copy p {
+          font-size: 16px;
+        }
+
+        .contest-gratification {
+          padding: 70px 20px 80px;
+        }
+
+        .contest-merch-box {
+          padding: 36px 20px 42px;
+        }
+
+        .contest-merch-items {
+          grid-template-columns: 1fr;
+
+          gap: 40px;
+        }
+
+        .contest-merch-item img {
+          height: 240px;
+        }
+
+        .contest-themes {
+          padding: 70px 20px 80px;
+        }
+
+        .contest-theme-slide {
+          flex-basis: 100%;
+
+          height: 350px;
+        }
+
+        .contest-theme-slide.side {
+          display: none;
+        }
+
+        .contest-faq {
+          padding: 70px 20px 85px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .contest-section-title {
+          font-size: 45px;
+        }
+
+        .contest-section-subtitle {
+          font-size: 16px;
+        }
+
+        .contest-hero {
+          min-height: 760px;
+        }
+
+        .contest-hero-inner {
+          min-height: 760px;
+        }
+
+        .contest-hero-title {
+          font-size: 35px;
+        }
+
+        .contest-hero-bike-area {
+          min-height: 390px;
+        }
+
+        .contest-scroll-button {
+          font-size: 15px;
+        }
+
+        .contest-about-image img {
+          height: 270px;
+        }
+
+        .contest-theme-slide {
+          height: 300px;
+        }
+
+        .contest-theme-content {
+          left: 20px;
+          right: 20px;
+        }
+
+        .contest-theme-content h3 {
+          font-size: 25px;
+        }
+
+        .contest-theme-content p {
+          font-size: 15px;
+        }
+
+        .contest-faq-question {
+          padding: 20px 5px;
+
+          font-size: 16px;
+        }
+
+        .contest-faq-answer-inner {
+          padding-left: 5px;
+          padding-right: 5px;
+
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =======================================================
+       SAME YAMAHA NAVBAR
+       ======================================================= -->
+
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+    <!-- CLICK NOW -->
+
+    <a href="#faq" class="contest-click-now"> Click Now </a>
+
+    <main class="contest-page">
+      <!-- =====================================================
+         CONTEST SUB NAV
+         ===================================================== -->
+
+      <nav class="contest-subnav">
+        <a href="#about-contest" class="contest-subnav-link"> About Contest </a>
+
+        <a href="#gratification" class="contest-subnav-link"> Gratification </a>
+
+        <a href="#themes" class="contest-subnav-link"> Themes </a>
+
+        <a href="#faq" class="contest-subnav-link"> FAQ's </a>
+      </nav>
+
+      <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+      <section class="contest-hero">
+        <div class="contest-hero-inner">
+          <h1 class="contest-hero-title">Build Your Own Custom XSR155</h1>
+
+          <div class="contest-hero-bottom">
+            <!-- MINI THEME REFERENCES -->
+
+            <div class="contest-mini-themes">
+              <div class="contest-mini-theme">
+                <img src="images/contest-retro-sport.jpg" alt="Retro Sport" />
+
+                <span> Retro Sport </span>
+              </div>
+
+              <div class="contest-mini-theme">
+                <img src="images/contest-scrambler.jpg" alt="Scrambler" />
+
+                <span> Scrambler </span>
+              </div>
+
+              <div class="contest-mini-theme">
+                <img src="images/contest-cafe-racer.jpg" alt="Cafe Racer" />
+
+                <span> Cafe Racer </span>
+              </div>
+            </div>
+
+            <!-- MAIN BIKE -->
+
+            <div class="contest-hero-bike-area">
+              <img
+                class="contest-hero-bike"
+                src="images/contest-xsr155.png"
+                alt="Yamaha XSR155"
+              />
+
+              <a href="#how-to-participate" class="contest-scroll-button">
+                ↓ Scroll Down &amp; Submit Your Entries ↓
+              </a>
+            </div>
+
+            <!-- PRIZES -->
+
+            <aside class="contest-prizes">
+              <h2>
+                Get A Chance<br />
+                To Win<br />
+                XSR Merchandise
+              </h2>
+
+              <div class="contest-prize">
+                <img
+                  src="images/contest-jacket.png"
+                  alt="Yamaha Riding Jacket"
+                />
+
+                <span> Riding Jacket </span>
+              </div>
+
+              <div class="contest-prize">
+                <img src="images/contest-tshirt.png" alt="Yamaha T-shirt" />
+
+                <span> T-Shirt </span>
+              </div>
+
+              <div class="contest-prize">
+                <img src="images/contest-gloves.png" alt="Yamaha Gloves" />
+
+                <span> Gloves </span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         ABOUT CONTEST
+         ===================================================== -->
+
+      <section class="contest-about" id="about-contest">
+        <div class="contest-container">
+          <h2 class="contest-section-title">About Contest</h2>
+
+          <div class="contest-about-grid">
+            <div class="contest-about-image">
+              <img
+                src="images/contest-about.jpg"
+                alt="Designer creating an XSR155 customization"
+              />
+            </div>
+
+            <div class="contest-about-copy">
+              <p>
+                The Yamaha XSR 155 is the ultimate canvas for self-expression,
+                blending timeless retro sport style with modern performance.
+              </p>
+
+              <p>
+                We are looking for custom builders and designers to push the
+                boundaries of design and transform this modern classic into a
+                unique masterpiece.
+              </p>
+
+              <p>
+                Whether your style is a
+                <strong>Rugged Cafe Racer</strong>, a
+                <strong>Gritty Scrambler</strong>, or a
+                <strong>Retro Design</strong>, this is your stage to showcase
+                your creativity and bring your customization concept to life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         GRATIFICATION
+         ===================================================== -->
+
+      <section class="contest-gratification" id="gratification">
+        <div class="contest-container">
+          <h2 class="contest-section-title">Stand A Chance To Win</h2>
+
+          <p class="contest-section-subtitle">
+            Exclusive XSR merchandise for selected participants
+          </p>
+
+          <div class="contest-merch-box">
+            <h3 class="contest-merch-heading">Yamaha XSR155</h3>
+
+            <div class="contest-merch-items">
+              <div class="contest-merch-item">
+                <img
+                  src="images/contest-jacket.png"
+                  alt="XSR155 Riding Jacket"
+                />
+
+                <h3>Riding Jacket</h3>
+              </div>
+
+              <div class="contest-merch-item">
+                <img src="images/contest-tshirt.png" alt="XSR155 T-Shirt" />
+
+                <h3>T-Shirt</h3>
+              </div>
+
+              <div class="contest-merch-item">
+                <img src="images/contest-gloves.png" alt="XSR155 Gloves" />
+
+                <h3>Gloves</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         THEMES
+         ===================================================== -->
+
+      <section class="contest-themes" id="themes">
+        <div class="contest-container">
+          <h2 class="contest-section-title">XSR 155 Customization Themes</h2>
+
+          <div class="contest-theme-slider">
+            <div class="contest-theme-track">
+              <!-- LEFT -->
+
+              <article class="contest-theme-slide side" data-theme="1">
+                <img src="images/contest-cafe-racer.jpg" alt="Cafe Racer" />
+
+                <div class="contest-theme-content">
+                  <h3>Cafe Racer</h3>
+
+                  <p>
+                    A design with deep rooted culture and heritage but built to
+                    stand the test of time.
+                  </p>
+                </div>
+              </article>
+
+              <!-- CENTER -->
+
+              <article class="contest-theme-slide" data-theme="2">
+                <img src="images/contest-retro-sport.jpg" alt="Retro Sport" />
+
+                <div class="contest-theme-content">
+                  <h3>Retro Sport</h3>
+
+                  <p>
+                    Inspired from the golden era of the RX and RDs. Create a
+                    masterpiece that brings out the nostalgia.
+                  </p>
+                </div>
+              </article>
+
+              <!-- RIGHT -->
+
+              <article class="contest-theme-slide side" data-theme="3">
+                <img src="images/contest-scrambler.jpg" alt="Scrambler" />
+
+                <div class="contest-theme-content">
+                  <h3>Scrambler</h3>
+
+                  <p>
+                    Built with purpose and ability to take on both tarmac and
+                    vivid terrains.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="contest-slider-controls">
+              <button
+                type="button"
+                class="contest-slider-button"
+                id="themePrev"
+                aria-label="Previous theme"
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                class="contest-slider-button"
+                id="themeNext"
+                aria-label="Next theme"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         HOW TO PARTICIPATE
+         ===================================================== -->
+
+      <section class="contest-section" id="how-to-participate">
+        <div class="contest-container">
+          <h2 class="contest-section-title">How To Participate</h2>
+
+          <p class="contest-section-subtitle">
+            Select one theme, create your digital render and submit your entry
+            through the campaign process.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         FAQ
+         ===================================================== -->
+
+      <section class="contest-faq" id="faq">
+        <div class="contest-container">
+          <h2 class="contest-section-title">FAQs</h2>
+
+          <div class="contest-faq-list">
+            <div class="contest-faq-item active">
+              <button type="button" class="contest-faq-question">
+                <span> What is the criteria for participation? </span>
+
+                <span class="contest-faq-icon"> − </span>
+              </button>
+
+              <div class="contest-faq-answer">
+                <div class="contest-faq-answer-inner">
+                  <ol>
+                    <li>
+                      Participant needs to select one THEME for their digital
+                      render.
+                    </li>
+
+                    <li>
+                      The Digital Render should have a minimum of 4 viewing
+                      angles.
+                    </li>
+
+                    <li>Tampering of Yamaha Logo is not allowed.</li>
+
+                    <li>
+                      The final digital renders should be uploaded on the Yamaha
+                      XSR 155 Customization Microsite.
+                    </li>
+
+                    <li>
+                      Based on design uniqueness, Yamaha India will judge the
+                      entries.
+                    </li>
+
+                    <li>
+                      Only one entry per registered phone number is allowed.
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="contest-faq-item">
+              <button type="button" class="contest-faq-question">
+                <span>
+                  What is the Theme of Yamaha XSR 155 Customization Campaign?
+                </span>
+
+                <span class="contest-faq-icon"> + </span>
+              </button>
+
+              <div class="contest-faq-answer">
+                <div class="contest-faq-answer-inner">
+                  <p>The themes for the customization campaign are:</p>
+
+                  <ol>
+                    <li>Café Racer</li>
+                    <li>Scrambler</li>
+                    <li>Retro Sport</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="contest-faq-item">
+              <button type="button" class="contest-faq-question">
+                <span> When do we submit the Digital Render? </span>
+
+                <span class="contest-faq-icon"> + </span>
+              </button>
+
+              <div class="contest-faq-answer">
+                <div class="contest-faq-answer-inner">
+                  <p>
+                    The Digital Render has to be submitted by 1st July 2026 in
+                    order to qualify for the campaign.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contest-faq-item">
+              <button type="button" class="contest-faq-question">
+                <span>
+                  Will I get paid to participate in the contest of Customizing
+                  Yamaha XSR 155?
+                </span>
+
+                <span class="contest-faq-icon"> + </span>
+              </button>
+
+              <div class="contest-faq-answer">
+                <div class="contest-faq-answer-inner">
+                  <p>
+                    Yamaha will not be providing any monetary incentive for the
+                    process.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contest-faq-item">
+              <button type="button" class="contest-faq-question">
+                <span> How are the winners decided? </span>
+
+                <span class="contest-faq-icon"> + </span>
+              </button>
+
+              <div class="contest-faq-answer">
+                <div class="contest-faq-answer-inner">
+                  <p>
+                    Winner will be selected basis meeting the design criteria
+                    and selected by an in-house jury decided by India Yamaha
+                    Motor.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contest-faq-item">
+              <button type="button" class="contest-faq-question">
+                <span> When will the winners be announced? </span>
+
+                <span class="contest-faq-icon"> + </span>
+              </button>
+
+              <div class="contest-faq-answer">
+                <div class="contest-faq-answer-inner">
+                  <p>
+                    The list of winners for the Yamaha XSR 155 Customization
+                    campaign will be announced on 31st July 2026.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+       SAME YAMAHA FOOTER
+       ======================================================= -->
+
+    <footer class="yamaha-footer">
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- COMPANY -->
+
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- MOTORCYCLES -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- EV / DEALERS / GUIDE / SERVICES -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- PARTS / EVENTS / MEDIA -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ABOUT / CONTACT / CAREER -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT BAR -->
+
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+
+          <span>Toll Free</span>
+
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOP BUTTON -->
+
+    <div class="floating">
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        ↑ Top
+      </button>
+    </div>
+
+    <!-- =======================================================
+       JAVASCRIPT
+       ======================================================= -->
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        /* =====================================================
+         FAQ ACCORDION
+         ===================================================== */
+
+        const faqItems = document.querySelectorAll(".contest-faq-item");
+
+        faqItems.forEach(function (item) {
+          const question = item.querySelector(".contest-faq-question");
+          const answer = item.querySelector(".contest-faq-answer");
+          const icon = item.querySelector(".contest-faq-icon");
+
+          if (item.classList.contains("active")) {
+            answer.style.maxHeight = answer.scrollHeight + "px";
+            icon.textContent = "−";
+          }
+
+          question.addEventListener("click", function () {
+            const isOpen = item.classList.contains("active");
+
+            faqItems.forEach(function (otherItem) {
+              otherItem.classList.remove("active");
+
+              const otherAnswer = otherItem.querySelector(
+                ".contest-faq-answer",
+              );
+
+              const otherIcon = otherItem.querySelector(".contest-faq-icon");
+
+              otherAnswer.style.maxHeight = null;
+              otherIcon.textContent = "+";
+            });
+
+            if (!isOpen) {
+              item.classList.add("active");
+
+              answer.style.maxHeight = answer.scrollHeight + "px";
+
+              icon.textContent = "−";
+            }
+          });
+        });
+
+        /* =====================================================
+         THEME SLIDER
+         ===================================================== */
+
+        const themeSlides = [
+          {
+            title: "Cafe Racer",
+            text: "A design with deep rooted culture & heritage but stand the test of time.",
+            image: "images/contest-cafe-racer.jpg",
+          },
+          {
+            title: "Retro Sport",
+            text: "Inspired from the golden era of the RX and the RDs. Create a masterpiece that brings out the nostalgia.",
+            image: "images/contest-retro-sport.jpg",
+          },
+          {
+            title: "Scrambler",
+            text: "Built with purpose and ability to take on both tarmac and vivid terrains.",
+            image: "images/contest-scrambler.jpg",
+          },
+        ];
+
+        const themeTrack = document.querySelector(".contest-theme-track");
+
+        const previousButton = document.getElementById("themePrev");
+
+        const nextButton = document.getElementById("themeNext");
+
+        let currentTheme = 1;
+
+        function createThemeSlide(theme, className) {
+          const article = document.createElement("article");
+
+          article.className = "contest-theme-slide " + className;
+
+          article.innerHTML = `
+          <img src="${theme.image}" alt="${theme.title}">
+          <div class="contest-theme-content">
+            <h3>${theme.title}</h3>
+            <p>${theme.text}</p>
+          </div>
+        `;
+
+          return article;
+        }
+
+        function renderThemes() {
+          const total = themeSlides.length;
+
+          const previousIndex = (currentTheme - 1 + total) % total;
+
+          const nextIndex = (currentTheme + 1) % total;
+
+          const previousSlide = createThemeSlide(
+            themeSlides[previousIndex],
+            "side",
+          );
+
+          const currentSlide = createThemeSlide(themeSlides[currentTheme], "");
+
+          const nextSlide = createThemeSlide(themeSlides[nextIndex], "side");
+
+          themeTrack.innerHTML = "";
+
+          themeTrack.appendChild(previousSlide);
+          themeTrack.appendChild(currentSlide);
+          themeTrack.appendChild(nextSlide);
+        }
+
+        previousButton.addEventListener("click", function () {
+          currentTheme =
+            (currentTheme - 1 + themeSlides.length) % themeSlides.length;
+
+          renderThemes();
+        });
+
+        nextButton.addEventListener("click", function () {
+          currentTheme = (currentTheme + 1) % themeSlides.length;
+
+          renderThemes();
+        });
+
+        renderThemes();
+
+        /* =====================================================
+         AUTO HIGHLIGHT SUB NAV
+         ===================================================== */
+
+        const subNavLinks = document.querySelectorAll(".contest-subnav-link");
+
+        const sections = [
+          document.getElementById("about-contest"),
+          document.getElementById("gratification"),
+          document.getElementById("themes"),
+          document.getElementById("faq"),
+        ];
+
+        function updateActiveNavigation() {
+          let activeId = "";
+
+          sections.forEach(function (section) {
+            if (!section) {
+              return;
+            }
+
+            const top = section.getBoundingClientRect().top;
+
+            if (top <= 170) {
+              activeId = section.id;
+            }
+          });
+
+          subNavLinks.forEach(function (link) {
+            const linkId = link.getAttribute("href").replace("#", "");
+
+            link.classList.toggle("active", linkId === activeId);
+          });
+        }
+
+        window.addEventListener("scroll", updateActiveNavigation);
+
+        updateActiveNavigation();
+      });
+
+      const navMenuToggle = document.getElementById("navMenuToggle");
+      const navPages = document.getElementById("navPages");
+      const navOverlay = document.getElementById("navOverlay");
+      const navClose = document.getElementById("navClose");
+
+      navMenuToggle.addEventListener("click", function () {
+        navPages.classList.add("open");
+        navOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeNavMenu() {
+        navPages.classList.remove("open");
+        navOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      navClose.addEventListener("click", closeNavMenu);
+
+      navOverlay.addEventListener("click", closeNavMenu);
+
+      navPages.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeNavMenu);
+      });
+    </script>
+  </body>
+</html>

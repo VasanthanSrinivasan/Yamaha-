@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yamaha Buyer's Guide</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* =========================
+   BUYER'S GUIDE PAGE
+   ========================= */
+
+      .buyers-page,
+      .buyers-page * {
+        box-sizing: border-box;
+      }
+
+      .buyers-page {
+        width: 100%;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+        background: #fff;
+      }
+
+      /* =========================
+   COMMON
+   ========================= */
+
+      .buyers-container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      /* =========================
+   CLICK NOW
+   ========================= */
+
+      .buyers-click-now {
+        position: fixed;
+        top: 46%;
+        right: 0;
+
+        z-index: 9999;
+
+        width: 45px;
+        height: 118px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #fff;
+        background: #061be6;
+
+        text-decoration: none;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+
+        border-radius: 6px 0 0 6px;
+
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+      }
+
+      /* =========================
+   BUTTON
+   ========================= */
+
+      .buyers-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 270px;
+        min-height: 58px;
+
+        padding: 16px 30px;
+
+        color: #fff;
+        background: #303e9d;
+
+        text-decoration: none;
+
+        font-size: 18px;
+        font-weight: 700;
+
+        border: 0;
+
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .buyers-button:hover {
+        background: #25338b;
+        transform: translateY(-2px);
+      }
+
+      /* =========================
+   HERO
+   ========================= */
+
+      .buyers-hero {
+        position: relative;
+
+        width: 100%;
+        min-height: 650px;
+
+        background: #fff;
+
+        overflow: hidden;
+      }
+
+      .buyers-hero-inner {
+        width: 100%;
+        max-width: 1650px;
+
+        min-height: 650px;
+
+        margin: 0 auto;
+
+        display: grid;
+        grid-template-columns: 54% 46%;
+
+        align-items: center;
+      }
+
+      /* =========================
+   HERO IMAGE
+   ========================= */
+
+      .buyers-hero-image {
+        width: 100%;
+        height: 650px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 5px 20px 65px 35px;
+
+        background: #fff;
+      }
+
+      .buyers-hero-image img {
+        width: 94%;
+        max-width: 800px;
+
+        display: block;
+
+        object-fit: contain;
+      }
+
+      /* =========================
+   HERO TITLE
+   ========================= */
+
+      .buyers-hero-text {
+        width: 100%;
+
+        padding: 20px 7% 125px 3%;
+
+        display: flex;
+        align-items: center;
+      }
+
+      .buyers-hero-text h1 {
+        margin: 0;
+
+        color: #303e9d;
+
+        font-size: clamp(66px, 6.2vw, 105px);
+        font-weight: 800;
+
+        line-height: 0.92;
+
+        letter-spacing: -4px;
+      }
+
+      /* =========================
+   HERO DIAGONAL BLUE SHAPE
+   ========================= */
+
+      .buyers-hero-line {
+        position: absolute;
+
+        left: 0;
+        bottom: 0;
+
+        width: 100%;
+        height: 165px;
+
+        background: #303e9d;
+
+        clip-path: polygon(0 73%, 100% 0, 100% 100%, 0 100%);
+
+        z-index: 2;
+      }
+
+      /* =========================
+   MODEL COMPARISON
+   ========================= */
+
+      .buyers-comparison {
+        position: relative;
+
+        width: 100%;
+        min-height: 665px;
+
+        display: grid;
+        grid-template-columns: 55% 45%;
+
+        background: #fff;
+
+        overflow: hidden;
+      }
+
+      /* =========================
+   COMPARISON LEFT
+   ========================= */
+
+      .buyers-comparison-text {
+        position: relative;
+        z-index: 3;
+
+        padding: 115px 70px 110px 7%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        background: #fff;
+      }
+
+      .buyers-small-title {
+        margin: 0 0 8px;
+
+        color: #303e9d;
+
+        font-size: 38px;
+        font-weight: 700;
+
+        line-height: 1;
+      }
+
+      .buyers-comparison-text h2 {
+        margin: 0 0 25px;
+
+        color: #303e9d;
+
+        font-size: clamp(54px, 5.2vw, 76px);
+        font-weight: 800;
+
+        line-height: 0.95;
+
+        letter-spacing: -3px;
+      }
+
+      .buyers-comparison-text p {
+        max-width: 620px;
+
+        margin: 0 0 34px;
+
+        color: #333;
+
+        font-size: 19px;
+        line-height: 1.58;
+      }
+
+      /* =========================
+   COMPARISON BUTTON
+   ========================= */
+
+      .buyers-comparison-text .buyers-button {
+        width: 100%;
+        max-width: 520px;
+      }
+
+      /* =========================
+   COMPARISON IMAGE / BLUE AREA
+   ========================= */
+
+      .buyers-comparison-image {
+        position: relative;
+
+        min-height: 665px;
+
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+
+        padding: 95px 0 0;
+
+        background: #303e9d;
+
+        overflow: hidden;
+      }
+
+      .buyers-comparison-image img {
+        position: relative;
+        z-index: 2;
+
+        width: 100%;
+        max-width: 630px;
+
+        height: auto;
+
+        display: block;
+
+        object-fit: contain;
+
+        transform: translateX(-4%);
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+
+        padding-bottom: 155px;
+      }
+
+      /* =========================
+   BLUE TOP DIAGONAL DETAIL
+   ========================= */
+
+      .buyers-comparison::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        right: 0;
+
+        width: 65%;
+        height: 150px;
+
+        background: #303e9d;
+
+        z-index: 1;
+      }
+
+      /* =========================
+   FOUR FEATURE CARDS
+   ========================= */
+
+      .buyers-features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        background: #000;
+      }
+
+      .buyers-feature {
+        position: relative;
+
+        height: 365px;
+
+        overflow: hidden;
+
+        background: #111;
+      }
+
+      .buyers-feature img {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        object-fit: cover;
+
+        transition: transform 0.5s ease;
+      }
+
+      .buyers-feature::after {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.02),
+          rgba(0, 0, 0, 0.7)
+        );
+      }
+
+      .buyers-feature:hover img {
+        transform: scale(1.04);
+      }
+
+      .buyers-feature-title {
+        position: absolute;
+
+        left: 50%;
+        bottom: 30px;
+
+        width: calc(100% - 70px);
+
+        z-index: 2;
+
+        transform: translateX(-50%);
+
+        padding: 12px 10px;
+
+        color: #fff;
+
+        background: rgba(0, 0, 0, 0.78);
+
+        text-align: center;
+
+        font-size: 31px;
+        font-weight: 400;
+
+        letter-spacing: 3px;
+
+        text-transform: uppercase;
+      }
+
+      /* =========================
+   GETTING STARTED
+   ========================= */
+
+      .buyers-getting-started {
+        position: relative;
+
+        width: 100%;
+        min-height: 950px;
+
+        padding: 72px 5vw 0;
+
+        color: #fff;
+        background: #000;
+
+        overflow: hidden;
+      }
+
+      .buyers-getting-started-header {
+        position: relative;
+
+        z-index: 5;
+
+        text-align: center;
+      }
+
+      .buyers-getting-started-header h2 {
+        margin: 0 0 14px;
+
+        color: #fff;
+
+        font-size: clamp(44px, 5vw, 70px);
+        font-weight: 800;
+
+        line-height: 1;
+
+        letter-spacing: -2px;
+      }
+
+      .buyers-getting-started-header p {
+        margin: 0;
+
+        color: #fff;
+
+        font-size: 19px;
+
+        line-height: 1.4;
+      }
+
+      /* =========================
+   STEP AREA
+   ========================= */
+
+      .buyers-step-area {
+        position: relative;
+
+        width: 100%;
+        max-width: 1500px;
+
+        min-height: 720px;
+
+        margin: 55px auto 0;
+      }
+
+      /* =========================
+   BIKE
+   ========================= */
+
+      .buyers-bike {
+        position: absolute;
+
+        left: 50%;
+        bottom: 0;
+
+        width: 780px;
+        max-width: 58%;
+
+        z-index: 2;
+
+        transform: translateX(-50%);
+      }
+
+      .buyers-bike img {
+        width: 100%;
+
+        display: block;
+
+        padding-bottom: 45px;
+      }
+
+      /* =========================
+   STEP TEXT
+   ========================= */
+
+      .buyers-step {
+        position: absolute;
+
+        width: 220px;
+
+        z-index: 5;
+
+        color: #fff;
+      }
+
+      .buyers-step-number {
+        margin-bottom: 13px;
+
+        color: #cfd2dc;
+
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .buyers-step-title {
+        color: #fff;
+
+        font-size: 18px;
+        font-weight: 700;
+
+        line-height: 1.45;
+      }
+
+      /* =========================
+   STEP ARROW LINES
+   ========================= */
+
+      .buyers-step-line {
+        position: absolute;
+
+        top: 16px;
+
+        width: 110px;
+        height: 1px;
+
+        border-top: 1px dotted rgba(255, 255, 255, 0.75);
+
+        transform-origin: left center;
+      }
+
+      /* =========================
+   ARROW HEAD
+   ========================= */
+
+      .buyers-step-line::after {
+        content: "";
+
+        position: absolute;
+
+        top: -4px;
+        right: -2px;
+
+        width: 8px;
+        height: 8px;
+
+        border-top: 1px solid #fff;
+        border-right: 1px solid #fff;
+
+        transform: rotate(45deg);
+      }
+
+      /* =========================
+   LEFT STEPS
+   ========================= */
+
+      .buyers-step.left {
+        left: 5%;
+
+        text-align: left;
+      }
+
+      .buyers-step.left .buyers-step-line {
+        left: 100%;
+      }
+
+      /* LEFT ARROW ANGLES */
+
+      .step-1 .buyers-step-line {
+        transform: rotate(15deg);
+      }
+
+      .step-2 .buyers-step-line {
+        transform: rotate(8deg);
+      }
+
+      .step-3 .buyers-step-line {
+        transform: rotate(0deg);
+      }
+
+      .step-4 .buyers-step-line {
+        transform: rotate(-10deg);
+      }
+
+      /* =========================
+   RIGHT STEPS
+   ========================= */
+
+      .buyers-step.right {
+        right: 5%;
+
+        text-align: left;
+      }
+
+      .buyers-step.right .buyers-step-line {
+        right: 100%;
+
+        transform-origin: right center;
+      }
+
+      /* RIGHT ARROW HEAD */
+
+      .buyers-step.right .buyers-step-line::after {
+        left: -2px;
+        right: auto;
+
+        transform: rotate(-135deg);
+      }
+
+      /* RIGHT ARROW ANGLES */
+
+      .step-5 .buyers-step-line {
+        transform: rotate(-15deg);
+      }
+
+      .step-6 .buyers-step-line {
+        transform: rotate(-8deg);
+      }
+
+      .step-7 .buyers-step-line {
+        transform: rotate(0deg);
+      }
+
+      .step-8 .buyers-step-line {
+        transform: rotate(10deg);
+      }
+
+      /* =========================
+   STEP POSITIONS
+   ========================= */
+
+      .step-1 {
+        top: 85px;
+      }
+
+      .step-2 {
+        top: 250px;
+      }
+
+      .step-3 {
+        top: 420px;
+      }
+
+      .step-4 {
+        top: 575px;
+      }
+
+      .step-5 {
+        top: 85px;
+      }
+
+      .step-6 {
+        top: 250px;
+      }
+
+      .step-7 {
+        top: 420px;
+      }
+
+      .step-8 {
+        top: 575px;
+      }
+
+      /* =========================
+   DETAILED GUIDE BUTTON
+   ========================= */
+
+      .buyers-guide-button-wrap {
+        position: relative;
+
+        z-index: 8;
+
+        margin: -65px auto 70px;
+
+        text-align: center;
+      }
+
+      .buyers-guide-button-wrap .buyers-button {
+        display: inline-flex;
+
+        width: 450px;
+        max-width: 90%;
+      }
+
+      /* =========================
+   CONTENT
+   ========================= */
+
+      .buyers-content {
+        padding: 95px 5vw 105px;
+
+        background: #fff;
+      }
+
+      .buyers-content-title {
+        margin: 0 0 70px;
+
+        color: #303e9d;
+
+        text-align: center;
+
+        font-size: clamp(58px, 6vw, 90px);
+        font-weight: 800;
+
+        line-height: 1;
+
+        letter-spacing: -3px;
+      }
+
+      .buyers-content-grid {
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 60px;
+      }
+
+      .buyers-content-card img {
+        width: 100%;
+        height: 300px;
+
+        display: block;
+
+        object-fit: cover;
+      }
+
+      .buyers-content-card h3 {
+        margin: 20px 0 8px;
+
+        color: #111;
+
+        font-size: 24px;
+        font-weight: 800;
+
+        line-height: 1.25;
+      }
+
+      .buyers-content-card p {
+        margin: 0 0 22px;
+
+        color: #333;
+
+        font-size: 18px;
+
+        line-height: 1.45;
+      }
+
+      .buyers-find-more {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 16px;
+
+        padding-bottom: 8px;
+
+        color: #222;
+
+        border-bottom: 1px solid #555;
+
+        text-decoration: none;
+
+        font-size: 20px;
+      }
+
+      .buyers-find-more span {
+        color: #061be6;
+
+        font-size: 28px;
+
+        line-height: 1;
+      }
+
+      /* =========================================================
+   TABLET
+   ========================================================= */
+
+      @media (max-width: 1100px) {
+        .buyers-hero-inner {
+          grid-template-columns: 52% 48%;
+        }
+
+        .buyers-hero-image {
+          height: 570px;
+          min-height: 570px;
+        }
+
+        .buyers-hero-text h1 {
+          font-size: 68px;
+        }
+
+        .buyers-comparison {
+          grid-template-columns: 50% 50%;
+        }
+
+        .buyers-comparison-image {
+          min-height: 600px;
+        }
+
+        .buyers-comparison-image img {
+          width: 130%;
+        }
+
+        .buyers-features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .buyers-content-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* =========================================================
+   TABLET / SMALL LAPTOP
+   ========================================================= */
+
+      @media (max-width: 800px) {
+        .buyers-click-now {
+          width: 40px;
+          height: 105px;
+
+          font-size: 12px;
+        }
+
+        /* HERO */
+
+        .buyers-hero {
+          min-height: 620px;
+        }
+
+        .buyers-hero-inner {
+          grid-template-columns: 1fr;
+
+          min-height: 620px;
+        }
+
+        .buyers-hero-image {
+          height: 470px;
+          min-height: 470px;
+
+          padding: 20px 25px 0;
+        }
+
+        .buyers-hero-image img {
+          width: 90%;
+        }
+
+        .buyers-hero-text {
+          position: absolute;
+
+          right: 35px;
+          bottom: 110px;
+
+          width: auto;
+
+          padding: 0;
+
+          z-index: 4;
+        }
+
+        .buyers-hero-text h1 {
+          font-size: 58px;
+        }
+
+        .buyers-hero-line {
+          height: 120px;
+        }
+
+        /* MODEL COMPARISON */
+
+        .buyers-comparison {
+          grid-template-columns: 1fr;
+        }
+
+        .buyers-comparison-text {
+          padding: 75px 30px 60px;
+        }
+
+        .buyers-small-title {
+          font-size: 30px;
+        }
+
+        .buyers-comparison-text h2 {
+          font-size: 52px;
+        }
+
+        .buyers-comparison-text p {
+          font-size: 17px;
+        }
+
+        .buyers-comparison-image {
+          min-height: 500px;
+
+          padding-top: 80px;
+
+          clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .buyers-comparison-image img {
+          width: 105%;
+
+          transform: translateX(0);
+        }
+
+        /* FEATURE CARDS */
+
+        .buyers-features {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .buyers-feature {
+          height: 300px;
+        }
+
+        .buyers-feature-title {
+          left: 14px;
+          right: 14px;
+          bottom: 20px;
+
+          width: auto;
+
+          font-size: 23px;
+        }
+
+        /* GETTING STARTED */
+
+        .buyers-getting-started {
+          min-height: 1050px;
+
+          padding: 65px 20px 0;
+        }
+
+        .buyers-step-area {
+          min-height: 850px;
+        }
+
+        .buyers-bike {
+          bottom: 40px;
+
+          width: 620px;
+          max-width: 100%;
+        }
+
+        .buyers-step {
+          width: 170px;
+        }
+
+        .buyers-step.left {
+          left: 0;
+        }
+
+        .buyers-step.right {
+          right: 0;
+        }
+
+        .buyers-step-line {
+          width: 70px;
+        }
+
+        .buyers-step-title {
+          font-size: 15px;
+        }
+
+        /* CONTENT */
+
+        .buyers-content {
+          padding: 70px 20px 80px;
+        }
+
+        .buyers-content-title {
+          margin-bottom: 45px;
+
+          font-size: 56px;
+        }
+
+        .buyers-content-grid {
+          grid-template-columns: 1fr;
+
+          gap: 45px;
+        }
+
+        .buyers-content-card img {
+          height: 330px;
+        }
+      }
+
+      /* =========================================================
+   MOBILE
+   ========================================================= */
+
+      @media (max-width: 520px) {
+        /* HERO */
+
+        .buyers-hero {
+          min-height: 560px;
+        }
+
+        .buyers-hero-image {
+          height: 380px;
+          min-height: 380px;
+        }
+
+        .buyers-hero-text {
+          right: 22px;
+          bottom: 75px;
+        }
+
+        .buyers-hero-text h1 {
+          font-size: 43px;
+
+          letter-spacing: -2px;
+        }
+
+        .buyers-hero-line {
+          height: 85px;
+        }
+
+        /* MODEL COMPARISON */
+
+        .buyers-comparison-text {
+          padding: 65px 22px 50px;
+        }
+
+        .buyers-small-title {
+          font-size: 30px;
+        }
+
+        .buyers-comparison-text h2 {
+          font-size: 52px;
+        }
+
+        .buyers-comparison-text p {
+          font-size: 17px;
+        }
+
+        .buyers-comparison-image {
+          min-height: 390px;
+        }
+
+        /* FEATURE CARDS */
+
+        .buyers-features {
+          grid-template-columns: 1fr;
+        }
+
+        .buyers-feature {
+          height: 330px;
+        }
+
+        /* GETTING STARTED */
+
+        .buyers-getting-started {
+          min-height: 1220px;
+        }
+
+        .buyers-getting-started-header h2 {
+          font-size: 44px;
+        }
+
+        .buyers-step-area {
+          min-height: 1000px;
+        }
+
+        .buyers-bike {
+          bottom: 150px;
+        }
+
+        .buyers-step {
+          width: 145px;
+        }
+
+        .buyers-step-line {
+          display: none;
+        }
+
+        .step-1,
+        .step-5 {
+          top: 35px;
+        }
+
+        .step-2,
+        .step-6 {
+          top: 190px;
+        }
+
+        .step-3,
+        .step-7 {
+          top: 345px;
+        }
+
+        .step-4,
+        .step-8 {
+          top: 500px;
+        }
+
+        /* BUTTON */
+
+        .buyers-guide-button-wrap {
+          margin: -10px auto 55px;
+        }
+
+        .buyers-guide-button-wrap .buyers-button {
+          width: 90%;
+          min-width: 0;
+        }
+
+        /* CONTENT */
+
+        .buyers-content-title {
+          font-size: 46px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+       SAME NAVBAR
+       ========================= -->
+
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+    <!-- FIXED CLICK NOW TAB -->
+
+    <a href="#buyers-content" class="buyers-click-now"> Click Now </a>
+
+    <!-- =========================
+       BUYER'S GUIDE PAGE
+       ========================= -->
+
+    <main class="buyers-page">
+      <!-- =========================
+         HERO
+         ========================= -->
+
+      <section class="buyers-hero">
+        <div class="buyers-hero-inner">
+          <div class="buyers-hero-image">
+            <img src="images/buyers-hero.png" alt="Yamaha motorcycle rider" />
+          </div>
+
+          <div class="buyers-hero-text">
+            <h1>
+              Buyer's<br />
+              Guide
+            </h1>
+          </div>
+        </div>
+
+        <div class="buyers-hero-line"></div>
+      </section>
+
+      <!-- =========================
+         MODEL COMPARISON
+         ========================= -->
+
+      <section class="buyers-comparison">
+        <div class="buyers-comparison-text">
+          <p class="buyers-small-title">Model</p>
+
+          <h2>Comparison</h2>
+
+          <p>
+            Each Yamaha model offers a unique riding experience tailored to
+            different preferences and riding environments. Consider your
+            priorities, whether it is performance, agility, or style, to choose
+            the Yamaha model that best suits your needs.
+          </p>
+
+          <a href="#" class="buyers-button"> Compare Now </a>
+        </div>
+
+        <div class="buyers-comparison-image">
+          <img
+            src="images/buyers-model-comparison.png"
+            alt="Yamaha motorcycle model comparison"
+          />
+        </div>
+      </section>
+
+      <!-- =========================
+         FEATURE CARDS
+         ========================= -->
+
+      <section class="buyers-features">
+        <article class="buyers-feature">
+          <img src="images/buyers-performance.jpg" alt="Yamaha performance" />
+
+          <div class="buyers-feature-title">Performance</div>
+        </article>
+
+        <article class="buyers-feature">
+          <img src="images/buyers-style.jpg" alt="Yamaha style" />
+
+          <div class="buyers-feature-title">Style</div>
+        </article>
+
+        <article class="buyers-feature">
+          <img src="images/buyers-reliability.jpg" alt="Yamaha reliability" />
+
+          <div class="buyers-feature-title">Reliability</div>
+        </article>
+
+        <article class="buyers-feature">
+          <img src="images/buyers-technology.jpg" alt="Yamaha technology" />
+
+          <div class="buyers-feature-title">Technology</div>
+        </article>
+      </section>
+
+      <!-- =========================
+         GETTING STARTED
+         ========================= -->
+
+      <section class="buyers-getting-started">
+        <div class="buyers-getting-started-header">
+          <h2>Getting Started</h2>
+
+          <p>Follow the step-by-step purchase guide</p>
+        </div>
+
+        <div class="buyers-step-area">
+          <!-- LEFT STEPS -->
+
+          <div class="buyers-step left step-1">
+            <div class="buyers-step-number">STEP 1</div>
+
+            <div class="buyers-step-title">
+              Explore Yamaha<br />
+              Models Online
+            </div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <div class="buyers-step left step-2">
+            <div class="buyers-step-number">STEP 2</div>
+
+            <div class="buyers-step-title">
+              Visit A<br />
+              Yamaha Dealer
+            </div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <div class="buyers-step left step-3">
+            <div class="buyers-step-number">STEP 3</div>
+
+            <div class="buyers-step-title">
+              Discover Yamaha<br />
+              Products
+            </div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <div class="buyers-step left step-4">
+            <div class="buyers-step-number">STEP 4</div>
+
+            <div class="buyers-step-title">Take A Test Ride</div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <!-- BIKE -->
+
+          <div class="buyers-bike">
+            <img src="images/buyers-r15.png" alt="Yamaha R15" />
+          </div>
+
+          <!-- RIGHT STEPS -->
+
+          <div class="buyers-step right step-5">
+            <div class="buyers-step-number">STEP 5</div>
+
+            <div class="buyers-step-title">Consult Yamaha Staff</div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <div class="buyers-step right step-6">
+            <div class="buyers-step-number">STEP 6</div>
+
+            <div class="buyers-step-title">Documentation</div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <div class="buyers-step right step-7">
+            <div class="buyers-step-number">STEP 7</div>
+
+            <div class="buyers-step-title">Delivery</div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+
+          <div class="buyers-step right step-8">
+            <div class="buyers-step-number">STEP 8</div>
+
+            <div class="buyers-step-title">
+              Comprehensive<br />
+              Service
+            </div>
+
+            <div class="buyers-step-line"></div>
+          </div>
+        </div>
+
+        <div class="buyers-guide-button-wrap">
+          <a href="#" class="buyers-button"> View Detailed Purchase Guide </a>
+        </div>
+      </section>
+
+      <!-- =========================
+         CONTENT
+         ========================= -->
+
+      <section class="buyers-content" id="buyers-content">
+        <div class="buyers-container">
+          <h2 class="buyers-content-title">Content</h2>
+
+          <div class="buyers-content-grid">
+            <!-- CARD 1 -->
+
+            <article class="buyers-content-card">
+              <img
+                src="images/buyers-blue-square.jpg"
+                alt="Yamaha Blue Square showroom"
+              />
+
+              <h3>Blue Square</h3>
+
+              <p>A showroom to experience The Call of the Blue.</p>
+
+              <a href="#" class="buyers-find-more">
+                Find More
+                <span>→</span>
+              </a>
+            </article>
+
+            <!-- CARD 2 -->
+
+            <article class="buyers-content-card">
+              <img
+                src="images/buyers-virtual-store.jpg"
+                alt="Yamaha virtual store"
+              />
+
+              <h3>Virtual Store</h3>
+
+              <p>Enjoy the Yamaha showroom experience online.</p>
+
+              <a href="#" class="buyers-find-more">
+                Find More
+                <span>→</span>
+              </a>
+            </article>
+
+            <!-- CARD 3 -->
+
+            <article class="buyers-content-card">
+              <img
+                src="images/buyers-manufacturing.jpg"
+                alt="Yamaha manufacturing history"
+              />
+
+              <h3>Yamaha's Manufacturing</h3>
+
+              <p>Introducing Yamaha's manufacturing philosophy.</p>
+
+              <a href="#" class="buyers-find-more">
+                Find More
+                <span>→</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+       SAME FOOTER
+       ========================= -->
+
+    <footer class="yamaha-footer">
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- COMPANY -->
+
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- MOTORCYCLES -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- EV / DEALERS / BUYER'S GUIDE / SERVICES -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- PARTS / EVENTS / MEDIA -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ABOUT / CONTACT / CAREER -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT BAR -->
+
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+
+          <span>Toll Free</span>
+
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOP BUTTON -->
+
+    <div class="floating">
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        ↑ Top
+      </button>
+    </div>
+  </body>
+</html>

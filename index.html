@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yamaha Motor India</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!--Font Awesome-->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- =========================================================
+     NAVIGATION
+========================================================= -->
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+     HERO CAROUSEL
+========================================================= -->
+
+    <section class="Hero-section">
+      <div
+        id="carouselExample"
+        class="carousel slide"
+        data-bs-ride="carousel"
+        data-bs-interval="4000"
+      >
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="images/hero-banner.png"
+              class="d-block w-100"
+              alt="Yamaha Hero Banner"
+            />
+          </div>
+
+          <div class="carousel-item">
+            <img
+              src="images/hero-banner1.png"
+              class="d-block w-100"
+              alt="Yamaha Hero Banner"
+            />
+          </div>
+        </div>
+
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExample"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon"></span>
+
+          <span class="visually-hidden"> Previous </span>
+        </button>
+
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExample"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon"></span>
+
+          <span class="visually-hidden"> Next </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+     YAMAHA VEHICLE SELECTOR
+========================================================= -->
+
+    <section class="yamaha-selector">
+      <!-- TITLE -->
+
+      <div class="selector-title">
+        <h1>Select Your</h1>
+      </div>
+
+      <!-- =====================================================
+         VEHICLE TYPE
+    ====================================================== -->
+
+      <div class="vehicle-tabs">
+        <button
+          class="vehicle-tab active"
+          data-vehicle="motorcycle"
+          type="button"
+        >
+          Motorcycle
+        </button>
+
+        <button class="vehicle-tab" data-vehicle="scooter" type="button">
+          Scooter
+        </button>
+
+        <button class="vehicle-tab" data-vehicle="ev" type="button">EV</button>
+      </div>
+
+      <!-- =========================================================
+     MOTORCYCLE
+========================================================= -->
+
+      <div class="vehicle-section active" id="motorcycle-section">
+        <!-- MOTORCYCLE SERIES -->
+
+        <div class="series-tabs">
+          <button
+            class="series-tab active"
+            data-series="r-series"
+            type="button"
+          >
+            R-Series
+          </button>
+
+          <button class="series-tab" data-series="mt-series" type="button">
+            MT-Series
+          </button>
+
+          <button class="series-tab" data-series="xsr" type="button">
+            XSR
+          </button>
+
+          <button class="series-tab" data-series="fz-series" type="button">
+            FZ-Series
+          </button>
+        </div>
+
+        <!-- =====================================================
+         R SERIES
+    ====================================================== -->
+
+        <div class="bike-content active" id="r-series">
+          <div class="bike-info">
+            <h2 id="r-title">R2</h2>
+
+            <div class="feature">
+              <h3 id="r-feature-1">204 cc</h3>
+
+              <p id="r-feature-1-text">Engine</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="r-feature-2">19.1 N.m</h3>
+
+              <p id="r-feature-2-text">Torque</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="r-feature-3">26.5 PS</h3>
+
+              <p id="r-feature-3-text">Max Power (Best in Segment)</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="r-feature-4">149 kg</h3>
+
+              <p id="r-feature-4-text">Light Weight (Lightest in Segment)</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <!-- CENTER IMAGE -->
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">R-Series</div>
+
+            <img
+              id="r-main-image"
+              src="images/r2.png"
+              alt="R2"
+              class="main-bike-image"
+            />
+          </div>
+
+          <!-- RIGHT CARDS -->
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/r2.png"
+              data-title="R2"
+            >
+              <img src="images/r2.png" alt="R2" />
+
+              <h4>R2</h4>
+            </div>
+
+            <div class="bike-card" data-image="images/R1.png" data-title="R15M">
+              <img src="images/R1.png" alt="R15M" />
+
+              <h4>R15M</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+         MT SERIES
+    ====================================================== -->
+
+        <div class="bike-content" id="mt-series">
+          <div class="bike-info">
+            <h2>MT-15 Ver 2.0</h2>
+
+            <div class="feature">
+              <h3>155cc Liquid Cooled Engine</h3>
+
+              <p>DiASil Cylinder</p>
+            </div>
+
+            <div class="feature">
+              <h3>Traction Control System</h3>
+
+              <p>Optimal Grip &amp; Stability</p>
+            </div>
+
+            <div class="feature">
+              <h3>Assist &amp; Slipper Clutch</h3>
+
+              <p>with Variable Valve Actuation (VVA)</p>
+            </div>
+
+            <div class="feature">
+              <h3>Hyper Naked</h3>
+
+              <p>Unique MT Design</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">MT-Series</div>
+
+            <img
+              src="images/mt15.png"
+              alt="MT-15 Ver 2.0"
+              class="main-bike-image"
+            />
+          </div>
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/mt15.png"
+              data-title="MT-15 Ver 2.0"
+            >
+              <img src="images/mt15.png" alt="MT-15 Ver 2.0" />
+
+              <h4>MT-15 Ver 2.0</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+         XSR
+    ====================================================== -->
+
+        <div class="bike-content" id="xsr">
+          <div class="bike-info">
+            <h2>XSR 155</h2>
+
+            <div class="feature">
+              <h3>Retro Sports Styled</h3>
+
+              <p>Unique Design</p>
+            </div>
+
+            <div class="feature">
+              <h3>155cc Liquid Cooled Engine</h3>
+
+              <p>Exceptional Performance</p>
+            </div>
+
+            <div class="feature">
+              <h3>Traction Control System</h3>
+
+              <p>Optimal Grip &amp; Stability</p>
+            </div>
+
+            <div class="feature">
+              <h3>Assist &amp; Slipper Clutch</h3>
+
+              <p>With Variable Valve Actuation (VVA)</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">XSR</div>
+
+            <img src="images/xsr.png" alt="XSR 155" class="main-bike-image" />
+          </div>
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/xsr_155.png"
+              data-title="XSR 155"
+            >
+              <img src="images/xsr_155.png" alt="XSR 155" />
+
+              <h4>XSR 155</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+         FZ SERIES
+    ====================================================== -->
+
+        <div class="bike-content" id="fz-series">
+          <div class="bike-info">
+            <h2 id="fz-title">FZ-S Fi Hybrid</h2>
+
+            <div class="feature">
+              <h3 id="fz-feature-1">Hybrid Engine</h3>
+
+              <p id="fz-feature-1-text">First in Category*</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="fz-feature-2">Traction Control System</h3>
+
+              <p id="fz-feature-2-text">Optimal Grip &amp; Stability</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="fz-feature-3">Color TFT Meter</h3>
+
+              <p id="fz-feature-3-text">
+                With Turn By Turn Navigation &amp; Music Control
+              </p>
+            </div>
+
+            <div class="feature">
+              <h3 id="fz-feature-4">Y-Connect</h3>
+
+              <p id="fz-feature-4-text">Bluetooth Connectivity</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">FZ-Series</div>
+
+            <img
+              id="fz-main-image"
+              src="images/fzs-fi-hybrid.webp"
+              alt="FZ-S Fi Hybrid"
+              class="main-bike-image"
+            />
+          </div>
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/fzs-fi.webp"
+              data-title="FZ-S Fi Hybrid"
+            >
+              <img src="images/fzs-fi.webp" alt="FZ-S Fi Hybrid" />
+
+              <h4>FZ-S Fi Hybrid</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/fzs-fi-hybrid (1).webp"
+              data-title="FZ-S Fi"
+            >
+              <img src="images/fzs-fi-hybrid (1).webp" alt="FZ-S Fi" />
+
+              <h4>FZ-S Fi</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/fz_rave.webp"
+              data-title="FZ Rave"
+            >
+              <img src="images/fz_rave.webp" alt="FZ Rave" />
+
+              <h4>FZ Rave</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/fz_flex.webp"
+              data-title="FZ Blue Flex"
+            >
+              <img src="images/fz_flex.webp" alt="FZ Blue Flex" />
+
+              <h4>FZ Blue Flex</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/fz-fi.webp"
+              data-title="FZ-FI"
+            >
+              <img src="images/fz-fi.webp" alt="FZ-FI" />
+
+              <h4>FZ-FI</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/Fzs-fi-v4-dlx-vermillion.webp"
+              data-title="FZ-S Fi Ver 4.0 DLX"
+            >
+              <img
+                src="images/Fzs-fi-v4-dlx-vermillion.webp"
+                alt="FZ-S Fi Ver 4.0 DLX"
+              />
+
+              <h4>FZ-S Fi Ver 4.0 DLX</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+     SCOOTER
+========================================================= -->
+
+      <div class="vehicle-section" id="scooter-section">
+        <!-- SCOOTER SERIES -->
+
+        <div class="series-tabs scooter-tabs">
+          <button
+            class="series-tab scooter-series-tab active"
+            data-scooter-series="maxi"
+            type="button"
+          >
+            Maxi
+          </button>
+
+          <button
+            class="series-tab scooter-series-tab"
+            data-scooter-series="street"
+            type="button"
+          >
+            Street
+          </button>
+
+          <button
+            class="series-tab scooter-series-tab"
+            data-scooter-series="fashion"
+            type="button"
+          >
+            Fashion
+          </button>
+        </div>
+
+        <!-- =====================================================
+         MAXI
+    ====================================================== -->
+
+        <div class="bike-content scooter-content active" id="maxi">
+          <div class="bike-info">
+            <h2 id="maxi-title">
+              Aerox 155<br />
+              Version S
+            </h2>
+
+            <div class="feature">
+              <h3 id="maxi-feature-1">Smart Key</h3>
+
+              <p id="maxi-text-1">Answer Back &amp; Keyless Ignition</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="maxi-feature-2">Sporty Performance</h3>
+
+              <p id="maxi-text-2">155cc Liquid Cooled Engine with VVA</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="maxi-feature-3">Traction Control System</h3>
+
+              <p id="maxi-text-3">Optimal Grip &amp; Stability</p>
+            </div>
+
+            <div class="feature">
+              <h3 id="maxi-feature-4">Maxi Sport</h3>
+
+              <p id="maxi-text-4">Design</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">Maxi</div>
+
+            <img
+              id="maxi-main-image"
+              src="images/aerox155versions.webp"
+              alt="Aerox 155 Version S"
+              class="main-bike-image"
+            />
+          </div>
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/aerox155versions.webp"
+              data-title="Aerox 155 Version S"
+            >
+              <img
+                src="images/aerox155versions.webp"
+                alt="Aerox 155 Version S"
+              />
+
+              <h4>Aerox 155 Version S</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/aerox155.webp"
+              data-title="Aerox 155"
+            >
+              <img src="images/aerox155.webp" alt="Aerox 155" />
+
+              <h4>Aerox 155</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+         STREET
+    ====================================================== -->
+
+        <div class="bike-content scooter-content" id="street">
+          <div class="bike-info">
+            <h2 id="street-title">
+              RayZR 125 Fi<br />
+              Street Rally
+            </h2>
+
+            <div class="feature">
+              <h3>Answer Back*</h3>
+
+              <p>with Flashing Blinkers &amp; Buzzer Beeps</p>
+            </div>
+
+            <div class="feature">
+              <h3>Hybrid Power Assist</h3>
+
+              <p>125cc Fi Blue Core Engine</p>
+            </div>
+
+            <div class="feature">
+              <h3>
+                Automatic Stop &amp;<br />
+                Start System
+              </h3>
+
+              <p>with Smart Motor Generator</p>
+            </div>
+
+            <div class="feature">
+              <h3>Tough &amp; Sporty</h3>
+
+              <p>With Brush Guard and LED DRL</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">Street</div>
+
+            <img
+              id="street-main-image"
+              src="images/RZ-Street-Rally.webp"
+              alt="RayZR 125 Fi Street Rally"
+              class="main-bike-image"
+            />
+          </div>
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/RZ-Street-Rally.webp"
+              data-title="RayZR 125 Fi Street Rally"
+            >
+              <img
+                src="images/RZ-Street-Rally.webp"
+                alt="RayZR 125 Fi Street Rally"
+              />
+
+              <h4>RayZR 125 Fi Street Rally</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/rayZR.webp"
+              data-title="RayZR 125 Fi"
+            >
+              <img src="images/rayZR.webp" alt="RayZR 125 Fi" />
+
+              <h4>RayZR 125 Fi</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+         FASHION
+    ====================================================== -->
+
+        <div class="bike-content scooter-content" id="fashion">
+          <div class="bike-info">
+            <h2 id="fashion-title">
+              New<br />
+              Fascino 125 Fi
+            </h2>
+
+            <div class="feature">
+              <h3>Hybrid Power Assist</h3>
+
+              <p>125cc Fi Blue Core Engine</p>
+            </div>
+
+            <div class="feature">
+              <h3>
+                Automatic Stop &amp;<br />
+                Start System
+              </h3>
+
+              <p>with Smart Motor Generator</p>
+            </div>
+
+            <div class="feature">
+              <h3>Color TFT Meter</h3>
+
+              <p>With Turn By Turn Navigation &amp; Music Control</p>
+            </div>
+
+            <div class="feature">
+              <h3>
+                Turn By Turn<br />
+                Navigation
+              </h3>
+
+              <p>Takes you to your destination</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">Fashion</div>
+
+            <img
+              src="images/fascinoS_basic.webp"
+              alt="New Fascino 125 Fi"
+              class="main-bike-image"
+            />
+          </div>
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/fascinoS_basic.webp"
+              data-title="New Fascino 125 Fi"
+            >
+              <img
+                src="images/fascinoS_thumbnail.webp"
+                alt="New Fascino 125 Fi"
+              />
+
+              <h4>New Fascino 125 Fi</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+     EV
+========================================================= -->
+
+      <div class="vehicle-section" id="ev-section">
+        <div class="ev-title">
+          <h2>Electric Vehicles</h2>
+        </div>
+
+        <div class="bike-content active" id="ev-scooters">
+          <!-- LEFT -->
+
+          <div class="bike-info">
+            <h2 id="ev-title">EC-06</h2>
+
+            <div class="feature">
+              <h3>4kWh</h3>
+
+              <p>Battery Capacity</p>
+            </div>
+
+            <div class="feature">
+              <h3>169km</h3>
+
+              <p>Range (IDC)</p>
+            </div>
+
+            <div class="feature">
+              <h3>79km/hr</h3>
+
+              <p>Top Speed</p>
+            </div>
+
+            <a href="ec06.html" class="know-more"> Know More </a>
+          </div>
+
+          <!-- CENTER -->
+
+          <div class="bike-image-area">
+            <div class="bike-watermark">EV</div>
+
+            <img
+              id="ev-main-image"
+              src="images/ec06_basic (1).webp"
+              class="main-bike-image"
+              alt="EC-06"
+            />
+          </div>
+
+          <!-- RIGHT -->
+
+          <div class="bike-list">
+            <div
+              class="bike-card active"
+              data-image="images/ec06_basic (1).webp"
+              data-title="EC-06"
+            >
+              <img src="images/ec06_basic (1).webp" alt="EC-06" />
+
+              <h4>EC-06</h4>
+            </div>
+
+            <div
+              class="bike-card"
+              data-image="images/ec06.webp"
+              data-title="Aerox E"
+            >
+              <img src="images/ec06.webp" alt="Aerox E" />
+
+              <h4>Aerox E</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLICK NOW -->
+
+      <div class="click-now">Click Now</div>
+    </section>
+
+    <!-- =========================================================
+     YAMAHA IMAGE CAROUSEL
+========================================================= -->
+
+    <section class="yamaha-image-carousel">
+      <div class="carousel-main">
+        <button class="carousel-arrow carousel-prev" type="button">
+          &#10094;
+        </button>
+
+        <img id="carouselMainImage" src="images/v1.webp" alt="Yamaha Vehicle" />
+
+        <button class="carousel-arrow carousel-next" type="button">
+          &#10095;
+        </button>
+
+        <a href="products.html" class="carousel-click-now"> Click Now </a>
+      </div>
+
+      <div class="carousel-thumbnails-wrapper">
+        <button class="thumbnail-arrow thumbnail-prev" type="button">
+          &#10094;
+        </button>
+
+        <div class="carousel-thumbnails" id="carouselThumbnails">
+          <div class="carousel-thumb active" data-index="0">
+            <img src="images/v1.webp" alt="Yamaha Vehicle 1" />
+          </div>
+
+          <div class="carousel-thumb" data-index="1">
+            <img src="images/v2.webp" alt="Yamaha Vehicle 2" />
+          </div>
+
+          <div class="carousel-thumb" data-index="2">
+            <img src="images/v3.webp" alt="Yamaha Vehicle 3" />
+          </div>
+
+          <div class="carousel-thumb" data-index="3">
+            <img src="images/v4.webp" alt="Yamaha Vehicle 4" />
+          </div>
+
+          <div class="carousel-thumb" data-index="4">
+            <img src="images/v5.webp" alt="Yamaha Vehicle 5" />
+          </div>
+
+          <div class="carousel-thumb" data-index="5">
+            <img src="images/v6.webp" alt="Yamaha Vehicle 6" />
+          </div>
+
+          <div class="carousel-thumb" data-index="6">
+            <img src="images/v7.webp" alt="Yamaha Vehicle 7" />
+          </div>
+
+          <div class="carousel-thumb" data-index="7">
+            <img src="images/v8.webp" alt="Yamaha Vehicle 8" />
+          </div>
+
+          <div class="carousel-thumb" data-index="8">
+            <img src="images/v9.webp" alt="Yamaha Vehicle 9" />
+          </div>
+
+          <div class="carousel-thumb" data-index="9">
+            <img src="images/v10.webp" alt="Yamaha Vehicle 10" />
+          </div>
+
+          <div class="carousel-thumb" data-index="10">
+            <img src="images/v11.webp" alt="Yamaha Vehicle 11" />
+          </div>
+
+          <div class="carousel-thumb" data-index="11">
+            <img src="images/v12.webp" alt="Yamaha Vehicle 12" />
+          </div>
+
+          <div class="carousel-thumb" data-index="12">
+            <img src="images/v13.webp" alt="Yamaha Vehicle 13" />
+          </div>
+
+          <div class="carousel-thumb" data-index="13">
+            <img src="images/v14.webp" alt="Yamaha Vehicle 14" />
+          </div>
+
+          <div class="carousel-thumb" data-index="14">
+            <img src="images/v15.webp" alt="Yamaha Vehicle 15" />
+          </div>
+        </div>
+
+        <button class="thumbnail-arrow thumbnail-next" type="button">
+          &#10095;
+        </button>
+      </div>
+    </section>
+    <!-- =====================================================
+       YOUTUBE VIDEO SECTION
+  ====================================================== -->
+
+    <section class="youtube-video-section">
+      <div class="youtube-video-container">
+        <video
+          src="videos/IndexYoutubeVideo.mp4"
+          controls
+          autoplay
+          muted
+        ></video>
+      </div>
+    </section>
+
+    <!-- =========================================================
+     YAMAHA FOOTER
+========================================================= -->
+
+    <footer class="yamaha-footer">
+      <!-- BLUE DIAGONAL BACKGROUND -->
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- ==============================
+             COLUMN 1 - COMPANY
+        =============================== -->
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <!--
+                IMPORTANT:
+                Use the SAME SILVER/BLUE BIKE PNG from your reference.
+                Your current images/R1.png is the red bike.
+            -->
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 2 - MOTORCYCLES
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 3
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 4
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 5
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <!-- SOCIAL -->
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         CONTACT BAR
+    =============================== -->
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+          <span>Toll Free</span>
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         BOTTOM BAR
+    =============================== -->
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+     BOOTSTRAP JS
+========================================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        /* =====================================================
+       VEHICLE TYPE SWITCH
+       MOTORCYCLE / SCOOTER / EV
+    ===================================================== */
+
+        const vehicleTabs = document.querySelectorAll(".vehicle-tab");
+
+        const vehicleSections = document.querySelectorAll(".vehicle-section");
+
+        vehicleTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const selectedVehicle = this.getAttribute("data-vehicle");
+
+            /* Active vehicle button */
+
+            vehicleTabs.forEach(function (item) {
+              item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            /* Hide all vehicle sections */
+
+            vehicleSections.forEach(function (section) {
+              section.classList.remove("active");
+            });
+
+            /* Show selected section */
+
+            const selectedSection = document.getElementById(
+              selectedVehicle + "-section",
+            );
+
+            if (selectedSection) {
+              selectedSection.classList.add("active");
+            }
+          });
+        });
+
+        /* =====================================================
+       MOTORCYCLE SERIES SWITCH
+    ===================================================== */
+
+        const motorcycleTabs = document.querySelectorAll(
+          "#motorcycle-section .series-tab",
+        );
+
+        const motorcycleContents = document.querySelectorAll(
+          "#motorcycle-section .bike-content",
+        );
+
+        motorcycleTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const selectedSeries = this.getAttribute("data-series");
+
+            motorcycleTabs.forEach(function (item) {
+              item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            motorcycleContents.forEach(function (content) {
+              content.classList.remove("active");
+            });
+
+            const selectedContent = document.getElementById(selectedSeries);
+
+            if (selectedContent) {
+              selectedContent.classList.add("active");
+            }
+          });
+        });
+
+        /* =====================================================
+       SCOOTER SERIES SWITCH
+       MAXI / STREET / FASHION
+    ===================================================== */
+
+        const scooterTabs = document.querySelectorAll(
+          "#scooter-section .scooter-series-tab",
+        );
+
+        const scooterContents = document.querySelectorAll(
+          "#scooter-section .scooter-content",
+        );
+
+        scooterTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const selectedSeries = this.getAttribute("data-scooter-series");
+
+            scooterTabs.forEach(function (item) {
+              item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            scooterContents.forEach(function (content) {
+              content.classList.remove("active");
+            });
+
+            const selectedContent = document.getElementById(selectedSeries);
+
+            if (selectedContent) {
+              selectedContent.classList.add("active");
+            }
+          });
+        });
+
+        /* =====================================================
+       UNIVERSAL VEHICLE IMAGE SWITCH
+       
+       THIS IS THE IMPORTANT FIX.
+       
+       It works for:
+       R-Series
+       MT-Series
+       XSR
+       FZ-Series
+       Maxi
+       Street
+       Fashion
+       EV
+    ===================================================== */
+
+        const allBikeCards = document.querySelectorAll(
+          ".bike-content .bike-card",
+        );
+
+        allBikeCards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            /* Get the clicked image */
+
+            const imagePath = this.getAttribute("data-image");
+
+            if (!imagePath) {
+              return;
+            }
+
+            /* Find the bike-content containing this card */
+
+            const content = this.closest(".bike-content");
+
+            if (!content) {
+              return;
+            }
+
+            /* Find CENTER image */
+
+            const mainImage = content.querySelector(".main-bike-image");
+
+            if (!mainImage) {
+              return;
+            }
+
+            /* Find title if provided */
+
+            const title = this.getAttribute("data-title");
+
+            const titleElement = content.querySelector(".bike-info h2");
+
+            /* =================================================
+               REMOVE ACTIVE FROM ALL CARDS
+            ================================================= */
+
+            const cards = content.querySelectorAll(".bike-card");
+
+            cards.forEach(function (item) {
+              item.classList.remove("active");
+            });
+
+            /* Add active to clicked card */
+
+            this.classList.add("active");
+
+            /* =================================================
+               RIGHT → CENTER ANIMATION
+            ================================================= */
+
+            mainImage.classList.add("image-changing");
+
+            setTimeout(function () {
+              /* Change center image */
+
+              mainImage.src = imagePath;
+
+              /* Change alt */
+
+              if (title) {
+                mainImage.alt = title;
+              }
+
+              /*
+                Wait for image to load,
+                then bring it from right into center.
+                */
+
+              const finishAnimation = function () {
+                mainImage.classList.remove("image-changing");
+              };
+
+              mainImage.onload = finishAnimation;
+
+              /*
+                In case browser already cached image
+                */
+
+              if (mainImage.complete) {
+                setTimeout(finishAnimation, 50);
+              }
+            }, 200);
+
+            /* =================================================
+               CHANGE VEHICLE TITLE
+            ================================================= */
+
+            if (titleElement && title) {
+              /*
+                Don't overwrite the multi-line
+                title formatting unnecessarily.
+                */
+
+              titleElement.textContent = title;
+            }
+          });
+        });
+
+        /* =====================================================
+       INITIAL ACTIVE CARD
+       
+       Make sure center image matches the active card.
+    ===================================================== */
+
+        document.querySelectorAll(".bike-content").forEach(function (content) {
+          const activeCard = content.querySelector(".bike-card.active");
+
+          const mainImage = content.querySelector(".main-bike-image");
+
+          if (activeCard && mainImage) {
+            const imagePath = activeCard.getAttribute("data-image");
+
+            const title = activeCard.getAttribute("data-title");
+
+            if (imagePath) {
+              mainImage.src = imagePath;
+            }
+
+            if (title) {
+              mainImage.alt = title;
+            }
+          }
+        });
+
+        /* =====================================================
+       YAMAHA IMAGE CAROUSEL
+    ===================================================== */
+
+        const mainImage = document.getElementById("carouselMainImage");
+
+        const thumbnails = document.querySelectorAll(".carousel-thumb");
+
+        const thumbnailContainer =
+          document.getElementById("carouselThumbnails");
+
+        const nextButton = document.querySelector(".carousel-next");
+
+        const prevButton = document.querySelector(".carousel-prev");
+
+        const thumbnailNext = document.querySelector(".thumbnail-next");
+
+        const thumbnailPrev = document.querySelector(".thumbnail-prev");
+
+        const images = [
+          "images/v1.webp",
+          "images/v2.webp",
+          "images/v3.webp",
+          "images/v4.webp",
+          "images/v5.webp",
+          "images/v6.webp",
+          "images/v7.webp",
+          "images/v8.webp",
+          "images/v9.webp",
+          "images/v10.webp",
+          "images/v11.webp",
+          "images/v12.webp",
+          "images/v13.webp",
+          "images/v14.webp",
+          "images/v15.webp",
+        ];
+
+        let currentIndex = 0;
+
+        let autoSlide;
+
+        function showImage(index) {
+          if (index < 0) {
+            index = images.length - 1;
+          }
+
+          if (index >= images.length) {
+            index = 0;
+          }
+
+          currentIndex = index;
+
+          mainImage.classList.add("change-image");
+
+          setTimeout(function () {
+            mainImage.src = images[currentIndex];
+
+            mainImage.classList.remove("change-image");
+          }, 180);
+
+          thumbnails.forEach(function (thumb) {
+            thumb.classList.remove("active");
+          });
+
+          if (thumbnails[currentIndex]) {
+            thumbnails[currentIndex].classList.add("active");
+
+            thumbnails[currentIndex].scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+              inline: "center",
+            });
+          }
+        }
+
+        thumbnails.forEach(function (thumbnail) {
+          thumbnail.addEventListener("click", function () {
+            const index = parseInt(this.getAttribute("data-index"));
+
+            showImage(index);
+
+            restartAutoSlide();
+          });
+        });
+
+        nextButton.addEventListener("click", function () {
+          showImage(currentIndex + 1);
+
+          restartAutoSlide();
+        });
+
+        prevButton.addEventListener("click", function () {
+          showImage(currentIndex - 1);
+
+          restartAutoSlide();
+        });
+
+        thumbnailNext.addEventListener("click", function () {
+          thumbnailContainer.scrollBy({
+            left: thumbnailContainer.clientWidth,
+            behavior: "smooth",
+          });
+        });
+
+        thumbnailPrev.addEventListener("click", function () {
+          thumbnailContainer.scrollBy({
+            left: -thumbnailContainer.clientWidth,
+            behavior: "smooth",
+          });
+        });
+
+        function startAutoSlide() {
+          autoSlide = setInterval(function () {
+            showImage(currentIndex + 1);
+          }, 4000);
+        }
+
+        function restartAutoSlide() {
+          clearInterval(autoSlide);
+
+          startAutoSlide();
+        }
+
+        const carousel = document.querySelector(".yamaha-image-carousel");
+
+        carousel.addEventListener("mouseenter", function () {
+          clearInterval(autoSlide);
+        });
+
+        carousel.addEventListener("mouseleave", function () {
+          startAutoSlide();
+        });
+
+        showImage(0);
+
+        startAutoSlide();
+      });
+
+      const navMenuToggle = document.getElementById("navMenuToggle");
+      const navPages = document.getElementById("navPages");
+      const navOverlay = document.getElementById("navOverlay");
+      const navClose = document.getElementById("navClose");
+
+      navMenuToggle.addEventListener("click", function () {
+        navPages.classList.add("open");
+        navOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeNavMenu() {
+        navPages.classList.remove("open");
+        navOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      navClose.addEventListener("click", closeNavMenu);
+
+      navOverlay.addEventListener("click", closeNavMenu);
+
+      navPages.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeNavMenu);
+      });
+    </script>
+  </body>
+</html>

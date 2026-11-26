@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | Yamaha Motor India</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #172033;
+      background: #fff;
+    }
+
+    .services-page { width: 100%; overflow: hidden; }
+
+    .services-hero {
+      min-height: 590px;
+      padding: 100px 6vw 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: #fff;
+      background:
+        linear-gradient(100deg, rgba(3, 12, 70, .97), rgba(5, 22, 111, .88)),
+        url("images/blue-square-img.webp") center / cover no-repeat;
+    }
+
+    .services-hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -130px;
+      top: -110px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.018);
+    }
+
+    .services-hero-content {
+      width: 100%;
+      max-width: 1250px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .services-label {
+      margin: 0 0 14px;
+      color: #e30613;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .services-hero h1 {
+      max-width: 850px;
+      margin: 0 0 22px;
+      color: #fff;
+      font-size: clamp(44px, 6vw, 78px);
+      font-weight: 800;
+      line-height: .98;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+    }
+
+    .services-hero p {
+      max-width: 700px;
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 19px;
+      line-height: 1.7;
+    }
+
+    .services-section {
+      padding: 90px 6vw;
+      background: #fff;
+    }
+
+    .services-section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-heading {
+      max-width: 760px;
+      margin: 0 auto 52px;
+      text-align: center;
+    }
+
+    .services-heading span {
+      display: block;
+      margin-bottom: 10px;
+      color: #e30613;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .services-heading h2 {
+      margin: 0 0 16px;
+      color: #071a78;
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+    }
+
+    .services-heading p {
+      margin: 0;
+      color: #667085;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      min-height: 300px;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e4e8f0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 40px rgba(9,25,76,.08);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 4px;
+      left: 0;
+      top: 0;
+      background: #e30613;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 48px rgba(9,25,76,.14);
+    }
+
+    .service-number {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      border-radius: 50%;
+      color: #fff;
+      background: #071a78;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .service-card h3 {
+      margin: 0 0 13px;
+      color: #071a78;
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: #667085;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .service-highlight {
+      display: grid;
+      grid-template-columns: 48% 52%;
+      min-height: 560px;
+      background: #06115a;
+      color: #fff;
+    }
+
+    .service-highlight-image {
+      min-height: 560px;
+      overflow: hidden;
+    }
+
+    .service-highlight-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .service-highlight:hover .service-highlight-image img {
+      transform: scale(1.04);
+    }
+
+    .service-highlight-content {
+      padding: 80px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(145deg, #06115a, #071b78 65%, #0b278e);
+    }
+
+    .service-highlight-content span {
+      margin-bottom: 15px;
+      color: #e30613;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .service-highlight-content h2 {
+      max-width: 620px;
+      margin: 0 0 20px;
+      color: #fff;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .service-highlight-content p {
+      max-width: 610px;
+      margin: 0 0 30px;
+      color: rgba(255,255,255,.82);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .service-button {
+      width: fit-content;
+      padding: 15px 27px;
+      border: 0;
+      border-radius: 5px;
+      color: #fff;
+      background: #e30613;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .service-button:hover {
+      transform: translateY(-2px);
+      background: #c90010;
+    }
+
+    .service-support {
+      padding: 82px 6vw;
+      background: #f5f7fb;
+    }
+
+    .service-support-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .service-support h2 {
+      margin: 0 0 14px;
+      color: #071a78;
+      font-size: clamp(30px, 4vw, 46px);
+    }
+
+    .service-support p {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      color: #667085;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .service-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .service-link {
+      padding: 13px 22px;
+      border: 1px solid #d8deea;
+      border-radius: 6px;
+      color: #071a78;
+      background: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .service-link:hover {
+      transform: translateY(-2px);
+      border-color: #071a78;
+    }
+
+    .services-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9999;
+    }
+
+    .services-top button {
+      height: 44px;
+      padding: 0 18px;
+      border: 1px solid #dfe4ec;
+      border-radius: 22px;
+      color: #172033;
+      background: rgba(255,255,255,.96);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    }
+
+    @media (max-width: 900px) {
+      .service-grid { grid-template-columns: 1fr; }
+      .service-highlight { grid-template-columns: 1fr; }
+      .service-highlight-image { min-height: 400px; }
+      .service-highlight-content { min-height: 430px; padding: 60px 7%; }
+    }
+
+    @media (max-width: 600px) {
+      .services-hero { min-height: 520px; padding: 75px 22px 65px; }
+      .services-hero h1 { font-size: 43px; letter-spacing: -1.5px; }
+      .services-hero p { font-size: 16px; }
+      .services-section, .service-support { padding: 65px 20px; }
+      .service-card { padding: 28px; }
+      .service-highlight-image { min-height: 320px; }
+      .service-highlight-content { padding: 55px 24px; }
+      .services-top { right: 12px; bottom: 12px; }
+    }
+
+    </style>
+  </head>
+
+  <body>
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+
+    <main class="services-page">
+      <section class="services-hero">
+        <div class="services-hero-content">
+          <p class="services-label">Yamaha Care</p>
+          <h1>Service That Keeps You Moving</h1>
+          <p>
+            Keep your Yamaha performing at its best with reliable maintenance,
+            genuine support and service solutions designed around your riding experience.
+          </p>
+        </div>
+      </section>
+
+      <section class="services-section">
+        <div class="services-section-inner">
+          <div class="services-heading">
+            <span>Our Services</span>
+            <h2>Everything Your Yamaha Needs</h2>
+            <p>
+              From routine maintenance to expert technical care, Yamaha services
+              help you enjoy a smoother, safer and more confident ride.
+            </p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="service-number">01</span>
+              <h3>Periodic Maintenance</h3>
+              <p>
+                Regular maintenance helps preserve your motorcycle's performance,
+                reliability and long-term riding quality.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <span class="service-number">02</span>
+              <h3>Service Center</h3>
+              <p>
+                Visit an authorised Yamaha service center for professional care
+                and maintenance support for your motorcycle.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <span class="service-number">03</span>
+              <h3>Genuine Parts</h3>
+              <p>
+                Use genuine Yamaha parts and consumables to maintain the quality
+                and performance your motorcycle was built to deliver.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <span class="service-number">04</span>
+              <h3>Owner Support</h3>
+              <p>
+                Access useful ownership resources including manuals, maintenance
+                information and service-related assistance.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-highlight">
+        <div class="service-highlight-image">
+          <img src="images/service.png" alt="Yamaha service center" />
+        </div>
+
+        <div class="service-highlight-content">
+          <span>YAMAHA SERVICE</span>
+          <h2>Care For Every Ride</h2>
+          <p>
+            Your Yamaha is built for the road ahead. Regular service and
+            professional maintenance help keep its performance, safety and
+            reliability where they belong.
+          </p>
+          <a class="service-button" href="./dealer.html">Find A Service Center</a>
+        </div>
+      </section>
+
+      <section class="service-support">
+        <div class="service-support-inner">
+          <h2>Yamaha Owner Support</h2>
+          <p>
+            Explore the resources available to help you understand, maintain
+            and enjoy your Yamaha throughout your ownership journey.
+          </p>
+
+          <div class="service-links">
+            <a class="service-link" href="./dealer.html">Dealer Locator</a>
+            <a class="service-link" href="./parts.html">Genuine Parts</a>
+            <a class="service-link" href="#">Owner's Manual</a>
+            <a class="service-link" href="#">Service Campaign</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+<footer class="yamaha-footer">
+      <!-- BLUE DIAGONAL BACKGROUND -->
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- ==============================
+             COLUMN 1 - COMPANY
+        =============================== -->
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <!--
+                IMPORTANT:
+                Use the SAME SILVER/BLUE BIKE PNG from your reference.
+                Your current images/R1.png is the red bike.
+            -->
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 2 - MOTORCYCLES
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 3
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 4
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 5
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <!-- SOCIAL -->
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         CONTACT BAR
+    =============================== -->
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+          <span>Toll Free</span>
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         BOTTOM BAR
+    =============================== -->
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="services-top">
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        ↑ Top
+      </button>
+    </div>
+  </body>
+</html>

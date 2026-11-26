@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yamaha MotoGP | Racing DNA</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* =========================================================
+       YAMAHA MOTOGP PAGE
+       ========================================================= */
+
+      .motogp-page,
+      .motogp-page * {
+        box-sizing: border-box;
+      }
+
+      .motogp-page {
+        width: 100%;
+        overflow: hidden;
+        background: #050505;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      /* =========================================================
+       COMMON
+       ========================================================= */
+
+      .motogp-container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 5vw;
+      }
+
+      .motogp-blue {
+        color: #1428d4;
+      }
+
+      /* =========================================================
+       FIXED RACING TAB
+       ========================================================= */
+
+      .motogp-race-tab {
+        position: fixed;
+        right: 0;
+        top: 42%;
+        z-index: 9999;
+
+        width: 48px;
+        height: 155px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #fff;
+        background: #1428d4;
+
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+
+        border-radius: 6px 0 0 6px;
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+        transition: 0.3s ease;
+      }
+
+      .motogp-race-tab:hover {
+        width: 56px;
+        background: #fff;
+        color: #1428d4;
+      }
+
+      /* =========================================================
+       HERO
+       ========================================================= */
+
+      .motogp-hero {
+        position: relative;
+        min-height: 850px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+
+        background:
+          radial-gradient(
+            circle at 72% 45%,
+            rgba(20, 40, 212, 0.28),
+            transparent 34%
+          ),
+          linear-gradient(120deg, #050505 0%, #090909 45%, #101010 100%);
+      }
+
+      .motogp-hero::before {
+        content: "MOTOGP";
+
+        position: absolute;
+        left: -15px;
+        bottom: -50px;
+
+        font-size: clamp(150px, 19vw, 330px);
+        font-weight: 900;
+        line-height: 0.8;
+
+        color: rgba(255, 255, 255, 0.025);
+        letter-spacing: -15px;
+
+        pointer-events: none;
+      }
+
+      .motogp-hero-grid {
+        position: relative;
+        z-index: 3;
+
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+
+        min-height: 850px;
+
+        display: grid;
+        grid-template-columns: 42% 58%;
+        align-items: center;
+      }
+
+      /* =========================================================
+       HERO TEXT
+       ========================================================= */
+
+      .motogp-hero-content {
+        padding: 80px 20px 80px 7vw;
+        z-index: 5;
+      }
+
+      .motogp-kicker {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        margin-bottom: 25px;
+
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+      }
+
+      .motogp-kicker::before {
+        content: "";
+
+        width: 48px;
+        height: 3px;
+
+        background: #1428d4;
+      }
+
+      .motogp-hero-content h1 {
+        margin: 0;
+
+        font-size: clamp(75px, 8vw, 145px);
+        line-height: 0.78;
+
+        font-weight: 900;
+        letter-spacing: -8px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-hero-content h1 span {
+        display: block;
+        color: #1428d4;
+      }
+
+      .motogp-hero-content p {
+        max-width: 500px;
+
+        margin: 38px 0 35px;
+
+        color: #cfcfcf;
+
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .motogp-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .motogp-primary-btn,
+      .motogp-outline-btn {
+        min-height: 58px;
+        padding: 0 32px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        text-decoration: none;
+
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 1px;
+
+        transition: 0.3s ease;
+      }
+
+      .motogp-primary-btn {
+        color: #fff;
+        background: #1428d4;
+      }
+
+      .motogp-primary-btn:hover {
+        background: #fff;
+        color: #1428d4;
+        transform: translateY(-3px);
+      }
+
+      .motogp-outline-btn {
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+      }
+
+      .motogp-outline-btn:hover {
+        border-color: #fff;
+        background: #fff;
+        color: #111;
+      }
+
+      /* =========================================================
+       HERO BIKE
+       ========================================================= */
+
+      .motogp-hero-bike {
+        position: relative;
+
+        height: 850px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: hidden;
+      }
+
+      .motogp-hero-bike::before {
+        content: "";
+
+        position: absolute;
+
+        width: 720px;
+        height: 720px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        box-shadow:
+          0 0 0 80px rgba(20, 40, 212, 0.025),
+          0 0 0 160px rgba(20, 40, 212, 0.02);
+      }
+
+      .motogp-speed-line {
+        position: absolute;
+
+        width: 500px;
+        height: 2px;
+
+        background: linear-gradient(90deg, transparent, #1428d4, transparent);
+
+        transform: rotate(-25deg);
+
+        opacity: 0.7;
+      }
+
+      .motogp-speed-line.one {
+        top: 26%;
+        right: 2%;
+      }
+
+      .motogp-speed-line.two {
+        top: 34%;
+        right: 10%;
+        width: 350px;
+      }
+
+      .motogp-speed-line.three {
+        bottom: 27%;
+        right: 0;
+        width: 600px;
+      }
+
+      .motogp-hero-bike img {
+        position: relative;
+        z-index: 3;
+
+        width: 92%;
+        max-width: 900px;
+
+        object-fit: contain;
+
+        filter: drop-shadow(0 35px 35px rgba(0, 0, 0, 0.65));
+
+        animation: motogpBikeFloat 5s ease-in-out infinite;
+      }
+
+      @keyframes motogpBikeFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-1deg);
+        }
+
+        50% {
+          transform: translateY(-14px) rotate(1deg);
+        }
+      }
+
+      /* =========================================================
+       HERO BOTTOM STRIPE
+       ========================================================= */
+
+      .motogp-hero-stripe {
+        position: absolute;
+
+        left: 0;
+        bottom: 0;
+
+        width: 100%;
+        height: 125px;
+
+        background: #1428d4;
+
+        clip-path: polygon(0 80%, 100% 0, 100% 100%, 0 100%);
+
+        z-index: 4;
+      }
+
+      .motogp-hero-stripe::after {
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+        bottom: 20px;
+
+        width: 100%;
+        height: 4px;
+
+        background: #fff;
+
+        opacity: 0.9;
+      }
+
+      /* =========================================================
+       RACING INTRO
+       ========================================================= */
+
+      .motogp-intro {
+        position: relative;
+
+        padding: 110px 0;
+
+        background: #fff;
+        color: #111;
+      }
+
+      .motogp-intro-grid {
+        display: grid;
+        grid-template-columns: 42% 58%;
+        align-items: center;
+        gap: 70px;
+      }
+
+      .motogp-intro-label {
+        margin-bottom: 18px;
+
+        color: #1428d4;
+
+        font-size: 15px;
+        font-weight: 800;
+
+        letter-spacing: 4px;
+        text-transform: uppercase;
+      }
+
+      .motogp-intro h2 {
+        margin: 0;
+
+        color: #111;
+
+        font-size: clamp(55px, 6vw, 90px);
+        line-height: 0.9;
+
+        letter-spacing: -5px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .motogp-intro h2 span {
+        color: #1428d4;
+      }
+
+      .motogp-intro-text p {
+        max-width: 720px;
+
+        margin: 0 0 22px;
+
+        color: #404040;
+
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      /* =========================================================
+       STATS
+       ========================================================= */
+
+      .motogp-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        border-top: 1px solid #ddd;
+
+        margin-top: 70px;
+      }
+
+      .motogp-stat {
+        padding: 35px 20px;
+
+        border-right: 1px solid #ddd;
+      }
+
+      .motogp-stat:last-child {
+        border-right: 0;
+      }
+
+      .motogp-stat-number {
+        color: #1428d4;
+
+        font-size: clamp(42px, 4vw, 65px);
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .motogp-stat-label {
+        margin-top: 10px;
+
+        color: #555;
+
+        font-size: 13px;
+        font-weight: 700;
+
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      /* =========================================================
+       RIDERS
+       ========================================================= */
+
+      .motogp-riders {
+        padding: 110px 0;
+
+        background: linear-gradient(120deg, #050505, #0c0c0c);
+      }
+
+      .motogp-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+
+        gap: 30px;
+
+        margin-bottom: 55px;
+      }
+
+      .motogp-section-heading small {
+        display: block;
+
+        margin-bottom: 12px;
+
+        color: #1428d4;
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+
+      .motogp-section-heading h2 {
+        margin: 0;
+
+        font-size: clamp(50px, 6vw, 85px);
+        line-height: 0.9;
+
+        font-weight: 900;
+        letter-spacing: -4px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-section-heading p {
+        max-width: 470px;
+
+        margin: 0;
+
+        color: #aaa;
+
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .motogp-rider-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .motogp-rider-card {
+        position: relative;
+
+        min-height: 620px;
+
+        overflow: hidden;
+
+        background: #151515;
+      }
+
+      .motogp-rider-card img {
+        width: 100%;
+        height: 100%;
+
+        min-height: 620px;
+
+        display: block;
+
+        object-fit: cover;
+
+        transition: transform 0.7s ease;
+      }
+
+      .motogp-rider-card:hover img {
+        transform: scale(1.06);
+      }
+
+      .motogp-rider-overlay {
+        position: absolute;
+
+        inset: 0;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+
+        padding: 45px;
+
+        background: linear-gradient(
+          180deg,
+          transparent 35%,
+          rgba(0, 0, 0, 0.9)
+        );
+      }
+
+      .motogp-rider-number {
+        position: absolute;
+
+        top: 28px;
+        right: 35px;
+
+        color: rgba(255, 255, 255, 0.85);
+
+        font-size: 75px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .motogp-rider-role {
+        color: #1428d4;
+
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 3px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-rider-name {
+        margin: 8px 0 15px;
+
+        font-size: clamp(40px, 4vw, 65px);
+        font-weight: 900;
+        line-height: 0.9;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-rider-meta {
+        color: #ddd;
+
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* =========================================================
+       RACE MACHINE
+       ========================================================= */
+
+      .motogp-machine {
+        position: relative;
+
+        padding: 120px 0;
+
+        background: #fff;
+        color: #111;
+
+        overflow: hidden;
+      }
+
+      .motogp-machine-grid {
+        display: grid;
+        grid-template-columns: 55% 45%;
+        align-items: center;
+      }
+
+      .motogp-machine-image {
+        position: relative;
+
+        min-height: 620px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #1428d4;
+
+        overflow: hidden;
+      }
+
+      .motogp-machine-image::before {
+        content: "YZR-M1";
+
+        position: absolute;
+
+        bottom: -15px;
+        left: -15px;
+
+        color: rgba(255, 255, 255, 0.08);
+
+        font-size: clamp(100px, 13vw, 210px);
+        font-weight: 900;
+
+        line-height: 1;
+      }
+
+      .motogp-machine-image img {
+        position: relative;
+        z-index: 2;
+
+        width: 94%;
+        max-width: 800px;
+
+        object-fit: contain;
+
+        filter: drop-shadow(0 35px 35px rgba(0, 0, 0, 0.35));
+      }
+
+      .motogp-machine-content {
+        padding: 60px 7vw 60px 70px;
+      }
+
+      .motogp-machine-content small {
+        color: #1428d4;
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+
+      .motogp-machine-content h2 {
+        margin: 15px 0 25px;
+
+        font-size: clamp(52px, 5vw, 78px);
+        line-height: 0.9;
+
+        font-weight: 900;
+        letter-spacing: -4px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-machine-content p {
+        margin: 0 0 28px;
+
+        color: #555;
+
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .motogp-tech-list {
+        margin: 35px 0 0;
+        padding: 0;
+
+        list-style: none;
+      }
+
+      .motogp-tech-list li {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        padding: 15px 0;
+
+        border-bottom: 1px solid #ddd;
+
+        color: #222;
+
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .motogp-tech-list i {
+        color: #1428d4;
+        width: 20px;
+      }
+
+      /* =========================================================
+       RACE CALENDAR
+       ========================================================= */
+
+      .motogp-calendar {
+        padding: 115px 0;
+
+        background: #080808;
+      }
+
+      .motogp-calendar-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+
+      .motogp-calendar-intro h2 {
+        margin: 0 0 25px;
+
+        font-size: clamp(50px, 5.5vw, 80px);
+        line-height: 0.9;
+
+        font-weight: 900;
+        letter-spacing: -4px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-calendar-intro h2 span {
+        color: #1428d4;
+      }
+
+      .motogp-calendar-intro p {
+        max-width: 520px;
+
+        color: #aaa;
+
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      .motogp-race-list {
+        border-top: 1px solid #333;
+      }
+
+      .motogp-race {
+        display: grid;
+        grid-template-columns: 75px 1fr auto;
+        align-items: center;
+        gap: 20px;
+
+        padding: 23px 0;
+
+        border-bottom: 1px solid #333;
+
+        transition: 0.3s ease;
+      }
+
+      .motogp-race:hover {
+        padding-left: 12px;
+        background: rgba(20, 40, 212, 0.08);
+      }
+
+      .motogp-race-round {
+        color: #1428d4;
+
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+
+      .motogp-race-name {
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .motogp-race-location {
+        color: #888;
+
+        font-size: 13px;
+      }
+
+      .motogp-race-arrow {
+        color: #fff;
+        font-size: 22px;
+      }
+
+      /* =========================================================
+       YAMAHA DNA
+       ========================================================= */
+
+      .motogp-dna {
+        position: relative;
+
+        padding: 120px 0;
+
+        background: #fff;
+        color: #111;
+      }
+
+      .motogp-dna-header {
+        max-width: 850px;
+        margin-bottom: 70px;
+      }
+
+      .motogp-dna-header small {
+        color: #1428d4;
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+
+      .motogp-dna-header h2 {
+        margin: 15px 0 20px;
+
+        font-size: clamp(55px, 7vw, 95px);
+        line-height: 0.85;
+
+        font-weight: 900;
+        letter-spacing: -5px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-dna-header p {
+        color: #555;
+
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .motogp-dna-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .motogp-dna-card {
+        position: relative;
+
+        min-height: 370px;
+
+        padding: 40px;
+
+        overflow: hidden;
+
+        background: #f2f2f2;
+
+        transition: 0.35s ease;
+      }
+
+      .motogp-dna-card:hover {
+        color: #fff;
+        background: #1428d4;
+        transform: translateY(-8px);
+      }
+
+      .motogp-dna-icon {
+        width: 62px;
+        height: 62px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-bottom: 60px;
+
+        color: #fff;
+        background: #1428d4;
+
+        font-size: 25px;
+
+        transition: 0.35s ease;
+      }
+
+      .motogp-dna-card:hover .motogp-dna-icon {
+        color: #1428d4;
+        background: #fff;
+      }
+
+      .motogp-dna-card h3 {
+        margin: 0 0 15px;
+
+        font-size: 30px;
+        font-weight: 900;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-dna-card p {
+        margin: 0;
+
+        color: #555;
+
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .motogp-dna-card:hover p {
+        color: #eee;
+      }
+
+      /* =========================================================
+       CTA
+       ========================================================= */
+
+      .motogp-cta {
+        position: relative;
+
+        min-height: 570px;
+
+        display: flex;
+        align-items: center;
+
+        overflow: hidden;
+
+        background: linear-gradient(
+          110deg,
+          #1428d4 0%,
+          #1428d4 47%,
+          #080808 47%,
+          #080808 100%
+        );
+      }
+
+      .motogp-cta::after {
+        content: "RACE";
+
+        position: absolute;
+
+        right: -30px;
+        bottom: -65px;
+
+        color: rgba(255, 255, 255, 0.04);
+
+        font-size: 300px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .motogp-cta-content {
+        position: relative;
+        z-index: 3;
+
+        max-width: 650px;
+        padding-top: 55px;
+      }
+
+      .motogp-cta-content small {
+        color: #dce1ff;
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+
+      .motogp-cta-content h2 {
+        margin: 18px 0 20px;
+
+        font-size: clamp(52px, 6vw, 90px);
+        line-height: 0.85;
+
+        font-weight: 900;
+        letter-spacing: -5px;
+
+        text-transform: uppercase;
+      }
+
+      .motogp-cta-content p {
+        max-width: 560px;
+
+        margin-bottom: 30px;
+
+        color: #e5e5e5;
+
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .motogp-cta-btn {
+        display: inline-flex;
+
+        min-height: 58px;
+        padding: 0 35px;
+
+        align-items: center;
+        justify-content: center;
+
+        color: #111;
+        background: #fff;
+
+        text-decoration: none;
+
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 1px;
+
+        transition: 0.3s ease;
+      }
+
+      .motogp-cta-btn:hover {
+        background: #111;
+        color: #fff;
+        transform: translateY(-3px);
+      }
+
+      /* =========================================================
+       SCROLL REVEAL
+       ========================================================= */
+
+      .motogp-reveal {
+        opacity: 0;
+        transform: translateY(45px);
+
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .motogp-reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+      @media (max-width: 1100px) {
+        .motogp-hero-grid {
+          grid-template-columns: 45% 55%;
+        }
+
+        .motogp-hero-content {
+          padding-left: 5vw;
+        }
+
+        .motogp-hero-content h1 {
+          font-size: 80px;
+        }
+
+        .motogp-intro-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .motogp-machine-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .motogp-machine-image {
+          min-height: 550px;
+        }
+
+        .motogp-machine-content {
+          padding: 70px 6vw;
+        }
+
+        .motogp-calendar-grid {
+          grid-template-columns: 1fr;
+          gap: 55px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .motogp-hero {
+          min-height: 800px;
+        }
+
+        .motogp-hero-grid {
+          grid-template-columns: 1fr;
+          min-height: 800px;
+        }
+
+        .motogp-hero-content {
+          position: absolute;
+
+          left: 0;
+          bottom: 80px;
+
+          padding: 0 30px;
+
+          z-index: 5;
+        }
+
+        .motogp-hero-content h1 {
+          font-size: 68px;
+        }
+
+        .motogp-hero-content p {
+          max-width: 430px;
+          font-size: 16px;
+        }
+
+        .motogp-hero-bike {
+          height: 700px;
+
+          align-items: flex-start;
+          padding-top: 45px;
+        }
+
+        .motogp-hero-bike img {
+          width: 105%;
+        }
+
+        .motogp-hero-bike::before {
+          width: 500px;
+          height: 500px;
+        }
+
+        .motogp-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .motogp-stat:nth-child(2) {
+          border-right: 0;
+        }
+
+        .motogp-stat:nth-child(3),
+        .motogp-stat:nth-child(4) {
+          border-top: 1px solid #ddd;
+        }
+
+        .motogp-rider-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .motogp-rider-card,
+        .motogp-rider-card img {
+          min-height: 550px;
+        }
+
+        .motogp-dna-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .motogp-cta {
+          background: linear-gradient(120deg, #1428d4, #1021ae);
+        }
+
+        .motogp-cta::after {
+          font-size: 180px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .motogp-race-tab {
+          width: 40px;
+          height: 125px;
+          font-size: 11px;
+        }
+
+        .motogp-hero {
+          min-height: 690px;
+        }
+
+        .motogp-hero-grid {
+          min-height: 690px;
+        }
+
+        .motogp-hero-bike {
+          height: 500px;
+        }
+
+        .motogp-hero-bike img {
+          width: 125%;
+        }
+
+        .motogp-hero-content {
+          bottom: 55px;
+          padding: 0 22px;
+        }
+
+        .motogp-kicker {
+          font-size: 11px;
+          letter-spacing: 2px;
+        }
+
+        .motogp-hero-content h1 {
+          font-size: 52px;
+          letter-spacing: -4px;
+        }
+
+        .motogp-hero-content p {
+          margin: 25px 0;
+          font-size: 14px;
+        }
+
+        .motogp-primary-btn,
+        .motogp-outline-btn {
+          min-height: 50px;
+          padding: 0 20px;
+          font-size: 12px;
+        }
+
+        .motogp-intro,
+        .motogp-riders,
+        .motogp-machine,
+        .motogp-calendar,
+        .motogp-dna {
+          padding: 75px 0;
+        }
+
+        .motogp-container {
+          padding: 0 22px;
+        }
+
+        .motogp-intro h2,
+        .motogp-section-heading h2,
+        .motogp-machine-content h2,
+        .motogp-calendar-intro h2,
+        .motogp-dna-header h2 {
+          letter-spacing: -3px;
+        }
+
+        .motogp-stats {
+          grid-template-columns: 1fr 1fr;
+          margin-top: 45px;
+        }
+
+        .motogp-stat {
+          padding: 25px 10px;
+        }
+
+        .motogp-stat-number {
+          font-size: 40px;
+        }
+
+        .motogp-stat-label {
+          font-size: 10px;
+        }
+
+        .motogp-section-heading {
+          display: block;
+        }
+
+        .motogp-section-heading p {
+          margin-top: 25px;
+        }
+
+        .motogp-rider-card,
+        .motogp-rider-card img {
+          min-height: 470px;
+        }
+
+        .motogp-rider-overlay {
+          padding: 25px;
+        }
+
+        .motogp-rider-name {
+          font-size: 40px;
+        }
+
+        .motogp-rider-number {
+          right: 20px;
+          font-size: 55px;
+        }
+
+        .motogp-machine-image {
+          min-height: 390px;
+        }
+
+        .motogp-machine-content {
+          padding: 55px 22px;
+        }
+
+        .motogp-race {
+          grid-template-columns: 55px 1fr 20px;
+          gap: 10px;
+        }
+
+        .motogp-race-name {
+          font-size: 15px;
+        }
+
+        .motogp-race-location {
+          font-size: 11px;
+        }
+
+        .motogp-dna-card {
+          min-height: 320px;
+          padding: 30px;
+        }
+
+        .motogp-dna-icon {
+          margin-bottom: 45px;
+        }
+
+        .motogp-cta {
+          min-height: 500px;
+        }
+
+        .motogp-cta-content h2 {
+          font-size: 54px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================================================
+       SAME NAVBAR
+       ========================================================= -->
+
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+       MOTOGP PAGE
+       ========================================================= -->
+
+    <main class="motogp-page">
+      <!-- =======================================================
+         FIXED RACE TAB
+         ======================================================= -->
+
+      <a href="#motogp-riders" class="motogp-race-tab"> ENTER THE RACE </a>
+
+      <!-- =======================================================
+         HERO
+         ======================================================= -->
+
+      <section class="motogp-hero">
+        <div class="motogp-hero-grid">
+          <div class="motogp-hero-content">
+            <div class="motogp-kicker">Yamaha Racing</div>
+
+            <h1>
+              Born
+              <span>To Race</span>
+            </h1>
+
+            <p>
+              Experience the racing spirit of Yamaha MotoGP. Precision
+              engineering, fearless riders and decades of competition combine to
+              create machines built for one purpose — pushing the limits.
+            </p>
+
+            <div class="motogp-hero-actions">
+              <a href="#motogp-machine" class="motogp-primary-btn">
+                EXPLORE THE MACHINE
+              </a>
+
+              <a href="#motogp-riders" class="motogp-outline-btn">
+                MEET THE RIDERS
+              </a>
+            </div>
+          </div>
+
+          <div class="motogp-hero-bike">
+            <div class="motogp-speed-line one"></div>
+            <div class="motogp-speed-line two"></div>
+            <div class="motogp-speed-line three"></div>
+
+            <!-- Replace with your MotoGP bike image -->
+            <img
+              src="images/motogp-bike.png"
+              alt="Yamaha MotoGP Racing Motorcycle"
+            />
+          </div>
+        </div>
+
+        <div class="motogp-hero-stripe"></div>
+      </section>
+
+      <!-- =======================================================
+         INTRO
+         ======================================================= -->
+
+      <section class="motogp-intro">
+        <div class="motogp-container">
+          <div class="motogp-intro-grid motogp-reveal">
+            <div>
+              <div class="motogp-intro-label">The Racing DNA</div>
+
+              <h2>
+                Racing<br />
+                <span>Defines Us.</span>
+              </h2>
+            </div>
+
+            <div class="motogp-intro-text">
+              <p>
+                MotoGP is where Yamaha's engineering philosophy meets the
+                world's most demanding motorcycle racing environment.
+              </p>
+
+              <p>
+                Every corner, every braking zone and every acceleration becomes
+                an opportunity to learn, improve and transfer racing knowledge
+                into Yamaha's next generation of motorcycles.
+              </p>
+            </div>
+          </div>
+
+          <!-- STATS -->
+
+          <div class="motogp-stats motogp-reveal">
+            <div class="motogp-stat">
+              <div class="motogp-stat-number" data-count="500">0</div>
+              <div class="motogp-stat-label">Grand Prix Starts</div>
+            </div>
+
+            <div class="motogp-stat">
+              <div class="motogp-stat-number" data-count="9">0</div>
+              <div class="motogp-stat-label">Premier Class Titles</div>
+            </div>
+
+            <div class="motogp-stat">
+              <div class="motogp-stat-number" data-count="250">0</div>
+              <div class="motogp-stat-label">Race Victories</div>
+            </div>
+
+            <div class="motogp-stat">
+              <div class="motogp-stat-number" data-count="70">0</div>
+              <div class="motogp-stat-label">Years of Racing DNA</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         RIDERS
+         ======================================================= -->
+
+      <section class="motogp-riders" id="motogp-riders">
+        <div class="motogp-container">
+          <div class="motogp-section-heading motogp-reveal">
+            <div>
+              <small> Yamaha Racing Team </small>
+
+              <h2>
+                The<br />
+                Riders
+              </h2>
+            </div>
+
+            <p>
+              Behind every racing machine is a rider capable of turning
+              engineering into performance. Meet the athletes who carry Yamaha's
+              racing ambition onto the world's circuits.
+            </p>
+          </div>
+
+          <div class="motogp-rider-grid">
+            <!-- RIDER 1 -->
+
+            <article class="motogp-rider-card motogp-reveal">
+              <img src="images/motogp-rider-1.jpg" alt="Yamaha MotoGP Rider" />
+
+              <div class="motogp-rider-overlay">
+                <div class="motogp-rider-number">20</div>
+
+                <div class="motogp-rider-role">
+                  Monster Energy Yamaha MotoGP
+                </div>
+
+                <div class="motogp-rider-name">
+                  Fabio<br />
+                  Quartararo
+                </div>
+
+                <div class="motogp-rider-meta">
+                  Speed • Precision • Determination
+                </div>
+              </div>
+            </article>
+
+            <!-- RIDER 2 -->
+
+            <article class="motogp-rider-card motogp-reveal">
+              <img src="images/motogp-rider-2.jpg" alt="Yamaha MotoGP Rider" />
+
+              <div class="motogp-rider-overlay">
+                <div class="motogp-rider-number">42</div>
+
+                <div class="motogp-rider-role">
+                  Monster Energy Yamaha MotoGP
+                </div>
+
+                <div class="motogp-rider-name">
+                  Alex<br />
+                  Rins
+                </div>
+
+                <div class="motogp-rider-meta">
+                  Experience • Aggression • Control
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         MACHINE
+         ======================================================= -->
+
+      <section class="motogp-machine" id="motogp-machine">
+        <div class="motogp-machine-grid">
+          <div class="motogp-machine-image motogp-reveal">
+            <img
+              src="images/motogp-yzr-m1.png"
+              alt="Yamaha YZR-M1 MotoGP Motorcycle"
+            />
+          </div>
+
+          <div class="motogp-machine-content motogp-reveal">
+            <small> YAMAHA RACING TECHNOLOGY </small>
+
+            <h2>
+              The<br />
+              YZR-M1
+            </h2>
+
+            <p>
+              The YZR-M1 represents Yamaha's relentless pursuit of performance.
+              Developed through racing, refined through competition and
+              engineered around rider feedback.
+            </p>
+
+            <ul class="motogp-tech-list">
+              <li>
+                <i class="fa-solid fa-gauge-high"></i>
+                High-performance inline-four racing engine
+              </li>
+
+              <li>
+                <i class="fa-solid fa-wind"></i>
+                Advanced aerodynamic development
+              </li>
+
+              <li>
+                <i class="fa-solid fa-microchip"></i>
+                Race-developed electronic control systems
+              </li>
+
+              <li>
+                <i class="fa-solid fa-person-running"></i>
+                Rider-focused chassis development
+              </li>
+
+              <li>
+                <i class="fa-solid fa-flag-checkered"></i>
+                Continuous circuit-to-road technology transfer
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         RACE CALENDAR
+         ======================================================= -->
+
+      <section class="motogp-calendar">
+        <div class="motogp-container">
+          <div class="motogp-calendar-grid">
+            <div class="motogp-calendar-intro motogp-reveal">
+              <div class="motogp-intro-label">The Championship</div>
+
+              <h2>
+                Race<br />
+                <span>Without Limits.</span>
+              </h2>
+
+              <p>
+                From iconic European circuits to spectacular international
+                venues, every MotoGP weekend creates a new test of rider,
+                machine and strategy.
+              </p>
+            </div>
+
+            <div class="motogp-race-list motogp-reveal">
+              <div class="motogp-race">
+                <div class="motogp-race-round">R01</div>
+
+                <div>
+                  <div class="motogp-race-name">Qatar Grand Prix</div>
+
+                  <div class="motogp-race-location">
+                    Lusail International Circuit
+                  </div>
+                </div>
+
+                <div class="motogp-race-arrow">→</div>
+              </div>
+
+              <div class="motogp-race">
+                <div class="motogp-race-round">R02</div>
+
+                <div>
+                  <div class="motogp-race-name">Spanish Grand Prix</div>
+
+                  <div class="motogp-race-location">Jerez</div>
+                </div>
+
+                <div class="motogp-race-arrow">→</div>
+              </div>
+
+              <div class="motogp-race">
+                <div class="motogp-race-round">R03</div>
+
+                <div>
+                  <div class="motogp-race-name">French Grand Prix</div>
+
+                  <div class="motogp-race-location">Le Mans</div>
+                </div>
+
+                <div class="motogp-race-arrow">→</div>
+              </div>
+
+              <div class="motogp-race">
+                <div class="motogp-race-round">R04</div>
+
+                <div>
+                  <div class="motogp-race-name">Italian Grand Prix</div>
+
+                  <div class="motogp-race-location">Mugello</div>
+                </div>
+
+                <div class="motogp-race-arrow">→</div>
+              </div>
+
+              <div class="motogp-race">
+                <div class="motogp-race-round">R05</div>
+
+                <div>
+                  <div class="motogp-race-name">Dutch TT</div>
+
+                  <div class="motogp-race-location">Assen</div>
+                </div>
+
+                <div class="motogp-race-arrow">→</div>
+              </div>
+
+              <div class="motogp-race">
+                <div class="motogp-race-round">R06</div>
+
+                <div>
+                  <div class="motogp-race-name">British Grand Prix</div>
+
+                  <div class="motogp-race-location">Silverstone</div>
+                </div>
+
+                <div class="motogp-race-arrow">→</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         YAMAHA DNA
+         ======================================================= -->
+
+      <section class="motogp-dna">
+        <div class="motogp-container">
+          <div class="motogp-dna-header motogp-reveal">
+            <small> FROM CIRCUIT TO STREET </small>
+
+            <h2>
+              Racing<br />
+              <span class="motogp-blue">Makes Us Better.</span>
+            </h2>
+
+            <p>
+              The lessons learned at the highest level of motorcycle racing
+              influence the technology, handling and character of Yamaha
+              motorcycles around the world.
+            </p>
+          </div>
+
+          <div class="motogp-dna-grid">
+            <!-- CARD 1 -->
+
+            <article class="motogp-dna-card motogp-reveal">
+              <div class="motogp-dna-icon">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+
+              <h3>Performance</h3>
+
+              <p>
+                Racing development pushes Yamaha engineers to continuously
+                search for greater response, acceleration and controllability.
+              </p>
+            </article>
+
+            <!-- CARD 2 -->
+
+            <article class="motogp-dna-card motogp-reveal">
+              <div class="motogp-dna-icon">
+                <i class="fa-solid fa-compass-drafting"></i>
+              </div>
+
+              <h3>Precision</h3>
+
+              <p>
+                Every detail matters when milliseconds decide the outcome.
+                Racing encourages precision in chassis, electronics and rider
+                interaction.
+              </p>
+            </article>
+
+            <!-- CARD 3 -->
+
+            <article class="motogp-dna-card motogp-reveal">
+              <div class="motogp-dna-icon">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+
+              <h3>Innovation</h3>
+
+              <p>
+                Competition accelerates development and transforms racing ideas
+                into technologies that eventually reach Yamaha road motorcycles.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         CTA
+         ======================================================= -->
+
+      <section class="motogp-cta">
+        <div class="motogp-container">
+          <div class="motogp-cta-content motogp-reveal">
+            <small> THE CALL OF THE BLUE </small>
+
+            <h2>
+              Feel<br />
+              The Race.
+            </h2>
+
+            <p>
+              Discover Yamaha's racing heritage, motorcycle technology and the
+              passion that drives every generation of Yamaha riders.
+            </p>
+
+            <a href="./events.html" class="motogp-cta-btn">
+              EXPLORE YAMAHA RACING
+            </a>
+          </div>
+          <div class="motogp-hero-bike">
+            <div class="motogp-speed-line one"></div>
+            <div class="motogp-speed-line two"></div>
+            <div class="motogp-speed-line three"></div>
+
+            <!-- Replace with your MotoGP bike image -->
+            <img
+              src="images/motogp-bike.png"
+              alt="Yamaha MotoGP Racing Motorcycle"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+       SAME FOOTER
+       ========================================================= -->
+
+    <footer class="yamaha-footer">
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- COMPANY -->
+
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- MOTORCYCLES -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- EV / DEALERS / BUYER'S GUIDE / SERVICES -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- PARTS / EVENTS / MEDIA -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ABOUT / CONTACT / CAREER -->
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT BAR -->
+
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+
+          <span>Toll Free</span>
+
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+
+          <span>|</span>
+
+          <a href="#">Terms &amp; Condition</a>
+
+          <span>|</span>
+
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+       TOP BUTTON
+       ========================================================= -->
+
+    <div class="floating">
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        ↑ Top
+      </button>
+    </div>
+
+    <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+
+    <script>
+      /* =========================================================
+       SCROLL REVEAL
+       ========================================================= */
+
+      const revealElements = document.querySelectorAll(".motogp-reveal");
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        },
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+
+      /* =========================================================
+       ANIMATED STAT COUNTERS
+       ========================================================= */
+
+      const counters = document.querySelectorAll(".motogp-stat-number");
+
+      let countersStarted = false;
+
+      function animateCounters() {
+        if (countersStarted) return;
+
+        countersStarted = true;
+
+        counters.forEach((counter) => {
+          const target = Number(counter.dataset.count);
+
+          const duration = 1600;
+
+          const startTime = performance.now();
+
+          function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+
+            const progress = Math.min(elapsed / duration, 1);
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            const value = Math.floor(target * eased);
+
+            counter.textContent = value + "+";
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target + "+";
+            }
+          }
+
+          requestAnimationFrame(updateCounter);
+        });
+      }
+
+      const statsSection = document.querySelector(".motogp-stats");
+
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounters();
+
+              statsObserver.disconnect();
+            }
+          });
+        },
+        {
+          threshold: 0.3,
+        },
+      );
+
+      if (statsSection) {
+        statsObserver.observe(statsSection);
+      }
+
+      /* =========================================================
+       PARALLAX HERO
+       ========================================================= */
+
+      const heroBike = document.querySelector(".motogp-hero-bike img");
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!heroBike) return;
+
+          const scrollY = window.scrollY;
+
+          if (scrollY < 900) {
+            heroBike.style.transform = `translateY(${scrollY * 0.08}px)`;
+          }
+        },
+        {
+          passive: true,
+        },
+      );
+
+      /* =========================================================
+       SMOOTH ANCHOR NAVIGATION
+       ========================================================= */
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", function (event) {
+          const targetId = this.getAttribute("href");
+
+          if (!targetId || targetId === "#") {
+            return;
+          }
+
+          const target = document.querySelector(targetId);
+
+          if (!target) return;
+
+          event.preventDefault();
+
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        });
+      });
+
+      /* =========================================================
+       RACE CARD INTERACTION
+       ========================================================= */
+
+      document.querySelectorAll(".motogp-race").forEach((race) => {
+        race.addEventListener("mouseenter", () => {
+          race.style.borderLeft = "3px solid #1428d4";
+        });
+
+        race.addEventListener("mouseleave", () => {
+          race.style.borderLeft = "0 solid transparent";
+        });
+      });
+
+      const navMenuToggle = document.getElementById("navMenuToggle");
+      const navPages = document.getElementById("navPages");
+      const navOverlay = document.getElementById("navOverlay");
+      const navClose = document.getElementById("navClose");
+
+      navMenuToggle.addEventListener("click", function () {
+        navPages.classList.add("open");
+        navOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeNavMenu() {
+        navPages.classList.remove("open");
+        navOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      navClose.addEventListener("click", closeNavMenu);
+
+      navOverlay.addEventListener("click", closeNavMenu);
+
+      navPages.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeNavMenu);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yamaha - Products</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* =========================
+           PAGE BANNER
+        ========================= */
+
+      .page-banner {
+        height: 198px;
+        background: #0808a8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .page-banner h1 {
+        color: white;
+        font-size: 76px;
+        font-weight: 700;
+        letter-spacing: -2px;
+      }
+
+      /* =========================
+           PRODUCTS
+        ========================= */
+
+      .products-section {
+        padding: 55px 3.1% 80px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 56px;
+        font-weight: 700;
+        margin-bottom: 55px;
+        letter-spacing: -1px;
+      }
+
+      .product-category {
+        margin-bottom: 85px;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 22px;
+        row-gap: 55px;
+      }
+
+      .product-card {
+        min-width: 0;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+      }
+
+      .product-card:hover .product-image img {
+        transform: scale(1.04);
+      }
+
+      .product-name {
+        font-size: 26px;
+        font-weight: 400;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .bluetooth {
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: #2525ff;
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .product-tagline {
+        color: #9ba3c2;
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        min-height: 25px;
+        margin-bottom: 15px;
+      }
+
+      .product-actions {
+        display: flex;
+        width: 100%;
+        height: 63px;
+      }
+
+      .find-more {
+        flex: 1;
+        background: #0808b8;
+        color: #fff;
+        border: none;
+        display: flex;
+        align-items: center;
+        padding-left: 27px;
+        font-size: 17px;
+        font-weight: 700;
+        transition: 0.2s;
+        text-decoration: none;
+      }
+
+      .find-more:hover {
+        background: #00008f;
+      }
+
+      .cart-button {
+        width: 74px;
+        border: 1px solid #1717c9;
+        background: #fff;
+        color: #1111b8;
+        font-size: 22px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .cart-button:hover {
+        background: #1111b8;
+        color: #fff;
+      }
+
+      /* =========================
+           FLOATING CLICK NOW
+        ========================= */
+
+      .click-now {
+        position: fixed;
+        right: 0;
+        top: 45%;
+        width: 47px;
+        height: 118px;
+        background: #0909db;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 900;
+        border-radius: 6px 0 0 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+
+      .click-now span {
+        transform: rotate(-90deg);
+        white-space: nowrap;
+        font-size: 16px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+      <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+
+    <!-- =========================
+     PAGE BANNER
+========================= -->
+
+    <section class="page-banner">
+      <h1>Products</h1>
+    </section>
+
+    <!-- =========================
+     PRODUCTS
+========================= -->
+
+    <main class="products-section">
+      <!-- MOTORCYCLES -->
+
+      <section class="product-category">
+        <h2 class="section-title">MOTORCYCLES</h2>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PR2M.webp" alt="R2M" />
+            </div>
+
+            <h3 class="product-name">
+              R2M
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">RACE TO THE NEXT LEVEL</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/r2.png" alt="R2" />
+            </div>
+
+            <h3 class="product-name">
+              R2
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">RACE TO THE NEXT LEVEL</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PR15M.webp" alt="R15M" />
+            </div>
+
+            <h3 class="product-name">
+              R15M
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">WE R RACING PERFECTION</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PR15 V4.webp" alt="R15 V4" />
+            </div>
+
+            <h3 class="product-name">
+              R15 V4
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">WE R RACING PERFECTION</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PR15S.webp" alt="R15S" />
+            </div>
+
+            <h3 class="product-name">R15S</h3>
+
+            <p class="product-tagline">WE R RACING PERFECTION</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PMT-15 Ver 2.0.webp" alt="MT-15 Ver 2.0" />
+            </div>
+
+            <h3 class="product-name">
+              MT-15 Ver 2.0
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">TAME THE DARKNESS</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PXSR 155.webp" alt="XSR 155" />
+            </div>
+
+            <h3 class="product-name">
+              XSR 155
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">BUILD YOUR OWN WAY</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ-S F1 Hybrid.webp" alt="FZ-S FI Hybrid" />
+            </div>
+
+            <h3 class="product-name">
+              FZ-S FI Hybrid
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">LORD OF THE STREETS</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ROW 2 -->
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ-S FI.webp" alt="FZ-S FI" />
+            </div>
+
+            <h3 class="product-name">
+              FZ-S FI
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">LORD OF THE STREETS</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ-RAVE.webp" alt="FZ Rave" />
+            </div>
+
+            <h3 class="product-name">FZ Rave</h3>
+
+            <p class="product-tagline">RIDE BOLD</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ blue Flex.webp" alt="FZ Blue Flex" />
+            </div>
+
+            <h3 class="product-name">FZ Blue Flex</h3>
+
+            <p class="product-tagline">CLEANER FUEL CLEANER TOMORROW</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFz-FI.webp" alt="FZ-FI" />
+            </div>
+
+            <h3 class="product-name">FZ-FI</h3>
+
+            <p class="product-tagline">LORD OF THE STREETS</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ROW 3 -->
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="images/PFZ-S FI VER 4.0 DLX.webp"
+                alt="FZ-S FI Ver 4.0 DLX"
+              />
+            </div>
+
+            <h3 class="product-name">
+              FZ-S FI Ver 4.0 DLX
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">LORD OF THE STREETS</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ-S FI Ver 4.0.webp" alt="FZ-S FI Ver 4.0" />
+            </div>
+
+            <h3 class="product-name">
+              FZ-S FI Ver 4.0
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">LORD OF THE STREETS</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ-X Hybrid.webp" alt="FZ-X Hybrid" />
+            </div>
+
+            <h3 class="product-name">
+              FZ-X Hybrid
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">RIDE FREE</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PFZ-X.webp" alt="FZ-X" />
+            </div>
+
+            <h3 class="product-name">FZ-X</h3>
+
+            <p class="product-tagline">RIDE FREE</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCOOTERS -->
+
+      <section class="product-category">
+        <h2 class="section-title">SCOOTERS</h2>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PS1.webp" alt="Aerox 155 Version S" />
+            </div>
+
+            <h3 class="product-name">
+              Aerox 155 Version S
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">THE MAXI-SPORTS SCOOTER</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PS2.webp" alt="Aerox 155" />
+            </div>
+
+            <h3 class="product-name">
+              Aerox 155
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">THE MAXI-SPORTS SCOOTER</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="images/PS3.webp"
+                alt="RayZR Street Rally 125 Fi"
+              />
+            </div>
+
+            <h3 class="product-name">
+              RayZR Street Rally 125 Fi
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">KEEP RAYZING</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PS4.webp" alt="RayZR 125 Fi" />
+            </div>
+
+            <h3 class="product-name">
+              RayZR 125 Fi
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">RAYZ THE GAME</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PS5.webp" alt="New Fascino 125 Fi" />
+            </div>
+
+            <h3 class="product-name">
+              New Fascino 125 Fi
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">ACE YOUR STYLE</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EV -->
+
+      <section class="product-category">
+        <h2 class="section-title">EV</h2>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PEV1.webp" alt="EC-06" />
+            </div>
+
+            <h3 class="product-name">
+              EC-06
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">THE MAXI-SPORTS SCOOTER</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/PEV2.webp" alt="Aerox E" />
+            </div>
+
+            <h3 class="product-name">
+              Aerox E
+              <span class="bluetooth">
+                <i class="fa-brands fa-bluetooth-b"></i>
+              </span>
+            </h3>
+
+            <p class="product-tagline">THE MAXI-SPORTS SCOOTER</p>
+
+            <div class="product-actions">
+              <a href="#" class="find-more">Find More</a>
+              <button class="cart-button">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+     FLOATING BUTTON
+========================= -->
+
+    <a href="#" class="click-now">
+      <span>Click Now</span>
+    </a>
+
+    <!-- =========================================================
+     YAMAHA FOOTER
+========================================================= -->
+
+    <footer class="yamaha-footer">
+      <!-- BLUE DIAGONAL BACKGROUND -->
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <!-- ==============================
+             COLUMN 1 - COMPANY
+        =============================== -->
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <!--
+                IMPORTANT:
+                Use the SAME SILVER/BLUE BIKE PNG from your reference.
+                Your current images/R1.png is the red bike.
+            -->
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 2 - MOTORCYCLES
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 3
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 4
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <!-- ==============================
+             COLUMN 5
+        =============================== -->
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <!-- SOCIAL -->
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         CONTACT BAR
+    =============================== -->
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+          <span>Toll Free</span>
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+
+          <div>
+            <span>Share Via</span>
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================
+         BOTTOM BAR
+    =============================== -->
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

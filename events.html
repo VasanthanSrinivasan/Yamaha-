@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events | Yamaha Motor India</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* =========================================================
+       EVENTS PAGE ONLY
+       Shared navbar and footer are intentionally not restyled.
+       ========================================================= */
+
+      .events-page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #fff;
+        color: #111;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .events-page *,
+      .events-page *::before,
+      .events-page *::after {
+        box-sizing: border-box;
+      }
+
+      /* =========================
+       BREADCRUMB
+       ========================= */
+
+      .events-breadcrumb {
+        height: 50px;
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        background: rgba(15, 15, 15, 0.92);
+        font-size: 16px;
+        font-weight: 600;
+        position: relative;
+        z-index: 5;
+      }
+
+      .events-breadcrumb span:last-child {
+        font-weight: 700;
+      }
+
+      /* =========================
+       YAMAHA EVENTS VIDEO
+       ========================= */
+
+      .events-video-section {
+        min-height: 680px;
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        background: #000;
+      }
+
+      .events-video-title {
+        min-height: 680px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .events-video-title h1 {
+        margin: 0;
+        color: #fff;
+        font-size: 43px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 1px;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-transform: none;
+      }
+
+      .events-video-frame {
+        position: relative;
+        min-height: 680px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .events-video-frame iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 680px;
+        display: block;
+        border: 0;
+      }
+
+      .events-video-fallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* =========================
+   EVENT LINEUP
+   ========================= */
+
+      .events-lineup {
+        padding: 78px 5vw 82px;
+        background: #ffffff;
+      }
+
+      .events-lineup-inner {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      /* =========================
+   TITLE
+   ========================= */
+
+      .events-lineup-title {
+        margin: 0 auto 42px;
+        max-width: 700px;
+
+        color: #0619c9;
+
+        text-align: center;
+
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1.05;
+
+        letter-spacing: -1.5px;
+      }
+
+      /* =========================
+   VIDEO GRID
+   ========================= */
+
+      .events-lineup-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      /* =========================
+   VIDEO CARD
+   ========================= */
+
+      .events-lineup-card {
+        position: relative;
+
+        width: 100%;
+        height: 520px;
+
+        overflow: hidden;
+
+        background: #071044;
+      }
+
+      /* =========================
+   LOCAL VIDEO
+   ========================= */
+
+      .events-lineup-card video {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        object-fit: cover;
+
+        background: #071044;
+      }
+
+      /* =========================
+   BLUE OVERLAY
+   ========================= */
+
+      .events-lineup-overlay {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        z-index: 2;
+
+        pointer-events: none;
+
+        background: linear-gradient(
+          180deg,
+          rgba(62, 78, 218, 0.42) 0%,
+          rgba(40, 54, 205, 0.54) 45%,
+          rgba(30, 43, 183, 0.7) 100%
+        );
+      }
+
+      /* =========================
+   TEXT LAYER
+   ========================= */
+
+      .events-lineup-text {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        z-index: 4;
+
+        color: #ffffff;
+
+        pointer-events: none;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+      }
+
+      /* =========================
+   EL1 - TRACK DAY
+   ========================= */
+
+      .track-day-text {
+        flex-direction: column;
+
+        justify-content: center;
+
+        padding-top: 20px;
+
+        font-family: Arial, Helvetica, sans-serif;
+
+        font-weight: 900;
+
+        font-style: italic;
+
+        text-transform: uppercase;
+
+        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+      }
+
+      .track-day-text .track-line {
+        display: block;
+
+        font-size: 48px;
+
+        line-height: 0.9;
+
+        letter-spacing: -2px;
+      }
+
+      .track-day-text .day-line {
+        display: block;
+
+        font-size: 55px;
+
+        line-height: 0.95;
+
+        letter-spacing: -2px;
+      }
+
+      /* =========================
+   EL2 - BLUE WEEKEND
+   ========================= */
+
+      .blue-weekend-text {
+        flex-direction: column;
+
+        justify-content: center;
+
+        padding: 30px 15px 0;
+
+        font-family: "Brush Script MT", "Segoe Script", cursive;
+
+        font-style: italic;
+
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+      }
+
+      .blue-weekend-text span {
+        display: block;
+
+        font-size: 27px;
+
+        line-height: 0.9;
+      }
+
+      .blue-weekend-text strong {
+        display: block;
+
+        margin-top: 4px;
+
+        font-size: 57px;
+
+        line-height: 0.85;
+
+        font-weight: 700;
+      }
+
+      .blue-weekend-text small {
+        display: block;
+
+        margin-top: 12px;
+
+        font-family: Arial, Helvetica, sans-serif;
+
+        font-size: 18px;
+
+        font-weight: 800;
+
+        font-style: italic;
+
+        letter-spacing: 2px;
+      }
+
+      /* =========================
+   EL3 - OVERNIGHT TOUR
+   ========================= */
+
+      .overnight-text {
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+        padding-top: 30px;
+
+        font-family: "Brush Script MT", "Segoe Script", cursive;
+
+        font-style: italic;
+
+        transform: rotate(-7deg);
+
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .overnight-text span {
+        display: block;
+
+        font-size: 46px;
+
+        line-height: 0.85;
+      }
+
+      .overnight-text strong {
+        display: block;
+
+        margin-top: 4px;
+
+        font-size: 44px;
+
+        line-height: 0.9;
+
+        font-weight: 700;
+      }
+
+      /* =========================
+   EL4 - BLUE STREAKS
+   ========================= */
+
+      .blue-streaks-text {
+        flex-direction: column;
+
+        justify-content: center;
+
+        padding-top: 20px;
+
+        font-family: Arial, Helvetica, sans-serif;
+
+        font-style: italic;
+
+        font-weight: 900;
+
+        text-transform: uppercase;
+
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+      }
+
+      .blue-streaks-logo {
+        position: relative;
+
+        padding: 8px 22px 5px;
+
+        border-top: 6px solid #ffffff;
+
+        border-radius: 50% 50% 0 0;
+
+        font-size: 24px;
+
+        line-height: 1;
+
+        letter-spacing: 2px;
+      }
+
+      .blue-streaks-logo::before {
+        content: "";
+
+        position: absolute;
+
+        top: -13px;
+        left: 5px;
+
+        width: 90%;
+
+        height: 4px;
+
+        background: #ffffff;
+
+        transform: rotate(-7deg);
+      }
+
+      .blue-streaks-name {
+        margin-top: 0;
+
+        font-size: 38px;
+
+        line-height: 0.9;
+
+        letter-spacing: -1px;
+      }
+
+      /* =========================
+   TABLET
+   ========================= */
+
+      @media (max-width: 1100px) {
+        .events-lineup {
+          padding: 65px 4vw 70px;
+        }
+
+        .events-lineup-title {
+          font-size: 40px;
+          margin-bottom: 36px;
+        }
+
+        .events-lineup-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+
+        .events-lineup-card {
+          height: 500px;
+        }
+
+        .track-day-text .track-line {
+          font-size: 44px;
+        }
+
+        .track-day-text .day-line {
+          font-size: 50px;
+        }
+
+        .blue-weekend-text strong {
+          font-size: 50px;
+        }
+
+        .overnight-text span {
+          font-size: 42px;
+        }
+
+        .overnight-text strong {
+          font-size: 40px;
+        }
+      }
+
+      /* =========================
+   MOBILE
+   ========================= */
+
+      @media (max-width: 700px) {
+        .events-lineup {
+          padding: 55px 20px 60px;
+        }
+
+        .events-lineup-title {
+          font-size: 34px;
+          line-height: 1.08;
+          letter-spacing: -0.8px;
+
+          margin-bottom: 30px;
+        }
+
+        .events-lineup-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .events-lineup-card {
+          height: 500px;
+        }
+      }
+
+      /* =========================
+   SMALL MOBILE
+   ========================= */
+
+      @media (max-width: 480px) {
+        .events-lineup {
+          padding: 45px 15px 50px;
+        }
+
+        .events-lineup-title {
+          font-size: 30px;
+          margin-bottom: 25px;
+        }
+
+        .events-lineup-card {
+          height: 450px;
+        }
+
+        .track-day-text .track-line {
+          font-size: 42px;
+        }
+
+        .track-day-text .day-line {
+          font-size: 48px;
+        }
+
+        .blue-weekend-text span {
+          font-size: 24px;
+        }
+
+        .blue-weekend-text strong {
+          font-size: 48px;
+        }
+
+        .overnight-text span {
+          font-size: 38px;
+        }
+
+        .overnight-text strong {
+          font-size: 36px;
+        }
+
+        .blue-streaks-name {
+          font-size: 34px;
+        }
+      }
+
+      /* =========================
+       RECENT EVENTS
+       ========================= */
+
+      .events-recent {
+        padding: 54px 5vw 72px;
+        background: #2d2d2d;
+        color: #fff;
+      }
+
+      .events-recent-inner {
+        max-width: 1450px;
+        margin: 0 auto;
+      }
+
+      .events-recent-slider {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .events-recent-slide {
+        display: none;
+        grid-template-columns: 34% 33% 33%;
+        min-height: 510px;
+        align-items: stretch;
+      }
+
+      .events-recent-slide.active {
+        display: grid;
+      }
+
+      .events-recent-info {
+        padding: 48px 35px 38px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .events-recent-info h2 {
+        margin: 0;
+        color: #fff;
+        font-size: 48px;
+        line-height: 1.05;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .events-recent-arrow {
+        border: 0;
+        padding: 0;
+        color: #fff;
+        background: transparent;
+        font-size: 70px;
+        line-height: 0.7;
+        cursor: pointer;
+        transform: scaleX(1.2);
+        transition: transform 0.2s ease;
+      }
+
+      .events-recent-arrow:hover {
+        transform: translateX(-5px) scaleX(1.2);
+      }
+
+      .events-recent-event {
+        min-width: 0;
+        padding: 48px 24px 38px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+      }
+
+      .events-recent-event h3 {
+        min-height: 70px;
+        margin: 0 0 25px;
+        max-width: 370px;
+        color: #fff;
+        font-size: 25px;
+        line-height: 1.12;
+        font-weight: 800;
+        padding-top: 35px;
+      }
+
+      .events-recent-event .events-view-more {
+        min-width: 160px;
+        min-height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 25px;
+        color: #fff;
+        background: #0819ee;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 800;
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .events-recent-event .events-view-more:hover {
+        background: #0010bd;
+        transform: translateY(-2px);
+      }
+
+      .events-recent-image {
+        min-width: 0;
+        height: 440px;
+        overflow: hidden;
+        padding: 0 8px;
+      }
+
+      .events-recent-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .events-recent-dots {
+        margin-top: 22px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .events-recent-dot {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #777;
+        cursor: pointer;
+      }
+
+      .events-recent-dot.active {
+        width: 28px;
+        border-radius: 5px;
+        background: #fff;
+      }
+
+      /* =========================
+       RACING CHAMPIONSHIP
+       ========================= */
+
+      .events-racing {
+        position: relative;
+        min-height: 630px;
+        overflow: hidden;
+        background: #05070b;
+      }
+
+      .events-racing-reference {
+        width: 100%;
+        min-height: 630px;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      /* =========================
+       CLICK NOW TAB
+       ========================= */
+
+      .events-click-now {
+        position: fixed;
+        right: 0;
+        top: 46%;
+        z-index: 9998;
+        width: 46px;
+        height: 118px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 6px 0 0 6px;
+        color: #fff;
+        background: #0719dc;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
+      }
+
+      /* =========================
+       RESPONSIVE
+       ========================= */
+
+      @media (max-width: 1100px) {
+        .events-video-section {
+          grid-template-columns: 150px minmax(0, 1fr);
+        }
+
+        .events-video-title h1 {
+          font-size: 34px;
+        }
+
+        .events-lineup-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .events-recent-slide {
+          grid-template-columns: 30% 35% 35%;
+        }
+
+        .events-recent-info h2 {
+          font-size: 40px;
+        }
+
+        .events-recent-event h3 {
+          font-size: 25px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .events-video-section {
+          display: block;
+        }
+
+        .events-video-title {
+          min-height: 100px;
+          padding: 25px;
+        }
+
+        .events-video-title h1 {
+          writing-mode: horizontal-tb;
+          transform: none;
+          font-size: 36px;
+        }
+
+        .events-video-frame,
+        .events-video-frame iframe {
+          min-height: 430px;
+        }
+
+        .events-lineup {
+          padding: 55px 22px 62px;
+        }
+
+        .events-lineup-title {
+          font-size: 35px;
+        }
+
+        .events-lineup-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .events-lineup-card {
+          height: 420px;
+        }
+
+        .events-recent {
+          padding: 35px 18px 55px;
+        }
+
+        .events-recent-slide {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+
+        .events-recent-info {
+          min-height: 190px;
+          padding: 25px 20px;
+          flex-direction: row;
+          align-items: center;
+        }
+
+        .events-recent-info h2 {
+          font-size: 36px;
+        }
+
+        .events-recent-event {
+          padding: 10px 0 28px;
+        }
+
+        .events-recent-image {
+          height: 330px;
+          padding: 8px 0;
+        }
+
+        .events-racing,
+        .events-racing-reference {
+          min-height: 450px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .events-breadcrumb {
+          height: 46px;
+          font-size: 14px;
+        }
+
+        .events-lineup-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .events-lineup-card {
+          height: 480px;
+        }
+
+        .events-lineup-title {
+          font-size: 31px;
+        }
+
+        .events-recent-info {
+          min-height: 150px;
+        }
+
+        .events-recent-info h2 {
+          font-size: 31px;
+        }
+
+        .events-recent-arrow {
+          font-size: 55px;
+        }
+
+        .events-recent-event h3 {
+          font-size: 23px;
+        }
+
+        .events-click-now {
+          width: 40px;
+          height: 105px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SAME NAVBAR AS THE EXISTING PROJECT CODE -->
+    <nav class="nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="Yamaha Logo" />
+      </div>
+
+      <div class="nav-pages">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./dealer.html">Dealers</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./parts.html">Parts</a></li>
+          <li><a href="./MotoGP.html">MotoGP</a></li>
+          <li><a href="./contest.html">Contests</a></li>
+          <li><a href="./buyers.html">Buyer's Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="search-nav">
+        <button type="button">Search</button>
+        <a href="./login.html">Login / SignUp</a>
+      </div>
+    </nav>
+
+    <main class="events-page">
+      <div class="events-breadcrumb">
+        <span>Home</span>
+        <span>/</span>
+        <span>Events</span>
+      </div>
+
+      <!-- YAMAHA EVENTS VIDEO -->
+      <section class="events-video-section">
+        <div class="events-video-title">
+          <h1>Yamaha Events</h1>
+        </div>
+
+        <div class="events-video-frame">
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/8u6spJWb9Do?si=-pfs1KAgSAMzZt_x"
+            title="YouTube video player"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- EVENT LINEUP -->
+      <section class="events-lineup">
+        <div class="events-lineup-inner">
+          <h2 class="events-lineup-title">
+            Event’s Lined Up<br />
+            Check It All
+          </h2>
+
+          <div class="events-lineup-grid">
+            <!-- EL1 - TRACK DAY -->
+            <article class="events-lineup-card">
+              <video
+                src="videos/EL1.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+
+              <div class="events-lineup-overlay"></div>
+
+              <div class="events-lineup-text track-day-text">
+                <span class="track-line">TRACK</span>
+                <span class="day-line">DAY</span>
+              </div>
+            </article>
+
+            <!-- EL2 - BLUE WEEKEND -->
+            <article class="events-lineup-card">
+              <video
+                src="videos/EL2.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+
+              <div class="events-lineup-overlay"></div>
+
+              <div class="events-lineup-text blue-weekend-text">
+                <span>The Call of</span>
+                <strong>The BLUE</strong>
+                <small>WEEKEND</small>
+              </div>
+            </article>
+
+            <!-- EL3 - OVERNIGHT TOUR -->
+            <article class="events-lineup-card">
+              <video
+                src="videos/EL3.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+
+              <div class="events-lineup-overlay"></div>
+
+              <div class="events-lineup-text overnight-text">
+                <span>Overnight</span>
+                <strong>Tour</strong>
+              </div>
+            </article>
+
+            <!-- EL4 - BLUE STREAKS -->
+            <article class="events-lineup-card">
+              <video
+                src="videos/EL4.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+
+              <div class="events-lineup-overlay"></div>
+
+              <div class="events-lineup-text blue-streaks-text">
+                <div class="blue-streaks-logo">BLUE</div>
+
+                <div class="blue-streaks-name">STREAKS</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- RECENT EVENTS -->
+      <section class="events-recent">
+        <div class="events-recent-inner">
+          <div class="events-recent-slider">
+            <article class="events-recent-slide active">
+              <div class="events-recent-info">
+                <h2>Recent Events</h2>
+                <button
+                  class="events-recent-arrow"
+                  type="button"
+                  onclick="changeEventSlide(1)"
+                  aria-label="Next event"
+                >
+                  «
+                </button>
+              </div>
+
+              <div class="events-recent-event">
+                <div class="events-recent-image">
+                  <img src="images/RE1.webp" alt="COTB Track Day" />
+                </div>
+                <h3>COTB Track Day</h3>
+                <a href="#" class="events-view-more">View More</a>
+              </div>
+
+              <div class="events-recent-event">
+                <div class="events-recent-image">
+                  <img src="images/RE2.webp" alt="COTB Track Day" />
+                </div>
+              </div>
+            </article>
+
+            <article class="events-recent-slide">
+              <div class="events-recent-info">
+                <h2>Recent Events</h2>
+                <button
+                  class="events-recent-arrow"
+                  type="button"
+                  onclick="changeEventSlide(1)"
+                  aria-label="Next event"
+                >
+                  «
+                </button>
+              </div>
+
+              <div class="events-recent-event">
+                <div class="events-recent-image">
+                  <img src="images/RE3.webp" alt="COTB Weekend" />
+                </div>
+                <h3>COTB Weekend</h3>
+                <a href="#" class="events-view-more">View More</a>
+              </div>
+
+              <div class="events-recent-event">
+                <div class="events-recent-image">
+                  <img src="images/RE4.webp" alt="COTB Weekend" />
+                </div>
+              </div>
+            </article>
+
+            <article class="events-recent-slide">
+              <div class="events-recent-info">
+                <h2>Recent Events</h2>
+                <button
+                  class="events-recent-arrow"
+                  type="button"
+                  onclick="changeEventSlide(1)"
+                  aria-label="Next event"
+                >
+                  «
+                </button>
+              </div>
+
+              <div class="events-recent-event">
+                <div class="events-recent-image">
+                  <img
+                    src="images/RE5.webp"
+                    alt="FZ-X Ride Free Overnight Tour"
+                  />
+                </div>
+                <h3>FZ-X Ride Free Overnight Tour</h3>
+                <a href="#" class="events-view-more">View More</a>
+              </div>
+
+              <div class="events-recent-event">
+                <div class="events-recent-image">
+                  <img
+                    src="images/RE6.avif"
+                    alt="FZ-X Ride Free Overnight Tour"
+                  />
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="events-recent-dots" aria-label="Recent event slides">
+            <button
+              class="events-recent-dot active"
+              type="button"
+              onclick="showEventSlide(0)"
+              aria-label="Track Day"
+            ></button>
+            <button
+              class="events-recent-dot"
+              type="button"
+              onclick="showEventSlide(1)"
+              aria-label="COTB Weekend"
+            ></button>
+            <button
+              class="events-recent-dot"
+              type="button"
+              onclick="showEventSlide(2)"
+              aria-label="Overnight Tour"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- INDIAN NATIONAL MOTORCYCLE RACING CHAMPIONSHIP -->
+      <section class="events-racing">
+        <img
+          class="events-racing-reference"
+          src="images/RE-img-Banner.png"
+          alt="Indian National Motorcycle Racing Championship"
+        />
+      </section>
+    </main>
+
+    <!-- SAME FOOTER AS THE EXISTING PROJECT CODE -->
+    <footer class="yamaha-footer">
+      <div class="footer-blue-shape"></div>
+
+      <div class="footer-container">
+        <div class="footer-about">
+          <p>
+            Yamaha Motor made its initial foray into India in 1985 as a
+            joint-venture. In August 2001, it became a 100% subsidiary of Yamaha
+            Motor Co., Ltd, Japan (YMC). In 2008, Mitsui &amp; Co. Ltd. entered
+            into an agreement with YMC to become a joint-investor in India
+            Yamaha Motor Private Limited (IYM).
+          </p>
+
+          <div class="footer-bike">
+            <img src="images/R1.png" alt="Yamaha Motorcycle" />
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Motorcycles</h3>
+            <a href="#">R2M</a>
+            <a href="#">R2</a>
+            <a href="#">R15M</a>
+            <a href="#">R15V4</a>
+            <a href="#">R15S</a>
+            <a href="#">MT-15 Ver 2.0</a>
+            <a href="#">XSR 155</a>
+            <a href="#">FZ-S Fi Hybrid</a>
+            <a href="#">FZ-S Fi</a>
+            <a href="#">FZ Rave</a>
+            <a href="#">FZ Blue Flex</a>
+            <a href="#">FZ-Fi</a>
+            <a href="#">FZ-S Fi Ver 4.0 DLX</a>
+            <a href="#">FZ-S Fi Ver 4.0</a>
+            <a href="#">FZ-X</a>
+            <a href="#">FZ-X Hybrid</a>
+          </div>
+
+          <div class="footer-group footer-scooters">
+            <h3>Scooters</h3>
+            <a href="#">Aerox 155 Version S</a>
+            <a href="#">Aerox 155</a>
+            <a href="#">RAYZR Street Rally 125 Fi</a>
+            <a href="#">RAYZR 125 Fi</a>
+            <a href="#">New Fascino 125 Fi</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>EV</h3>
+            <a href="#">EC-06</a>
+            <a href="#">Aerox E</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Dealer Networks</h3>
+            <a href="#">Dealer Locator</a>
+            <a href="#">Blue Square</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Buyer's Guide</h3>
+            <a href="#">Model Comparison</a>
+            <a href="#">Getting Started</a>
+            <a href="#">Download a Brochure</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Services</h3>
+            <a href="#">Owner's Manual</a>
+            <a href="#">Maintenance</a>
+            <a href="#">Skill Development</a>
+            <a href="#">Service Campaign</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>Parts</h3>
+            <a href="#">Consumable Parts</a>
+            <a href="#">Yamalube</a>
+            <a href="#">Accessories</a>
+            <a href="#">Helmet</a>
+            <a href="#">Merchandise</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Events</h3>
+            <a href="#">The Call of the Blue</a>
+            <a href="#">The Call of the Blue Track Day</a>
+            <a href="#">Ride Free Overnight Tour</a>
+            <a href="#">The Call of the Blue Weekend</a>
+            <a href="#">Blue Streaks</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Media</h3>
+            <a href="#">What's New?</a>
+            <a href="#">Yamaha News</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Press Kit</h3>
+            <a href="#">Images</a>
+            <a href="#">Videos</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Become a Yamaha Dealer</h3>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <div class="footer-group">
+            <h3>About Us</h3>
+            <a href="#">Company Profile</a>
+            <a href="#">Corporate Governance</a>
+            <a href="#">Awards</a>
+            <a href="#">Founding History</a>
+            <a href="#">Manufacturing Process</a>
+            <a href="#">Racing</a>
+            <a href="#">Yamaha's Manufacturing</a>
+            <a href="#">Public Notice</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Contact Us</h3>
+            <a href="#">Products Enquiry</a>
+            <a href="#">Corporate Enquiry</a>
+          </div>
+
+          <div class="footer-group">
+            <h3>Rev your Career</h3>
+            <a href="#">Great Place To Work</a>
+            <a href="#">About HR</a>
+            <a href="#">Why Join Yamaha</a>
+            <a href="#">Yamaha Functions</a>
+            <a href="#">Current Openings</a>
+            <a href="#">R&amp;D Recruitment</a>
+            <a href="#">Campus Recruitment</a>
+            <a href="#">Announcement</a>
+          </div>
+
+          <div class="footer-social">
+            <h3>Stay in Touch</h3>
+            <div class="social-icons">
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+              <a href="#" class="social-icon" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <i class="fa-brands fa-square-instagram"></i>
+              </a>
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-contact-bar">
+        <div class="footer-contact-left">
+          <h3>Contact us</h3>
+          <span>Toll Free</span>
+          <strong>1800 420 1600</strong>
+        </div>
+
+        <div class="footer-contact-mail">
+          <span>Send Mail</span>
+          <a href="mailto:yes@yamaha-motor-india.com">
+            yes@yamaha-motor-india.com
+          </a>
+        </div>
+
+        <div class="footer-whatsapp">
+          <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+          <div>
+            <span>Share Via</span>
+            <strong>WhatsApp</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © India YAMAHA Motor Pvt. Ltd. All rights reserved</p>
+
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <a href="#">Terms &amp; Condition</a>
+          <span>|</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="events-click-now" type="button">Click Now</button>
+
+    <script>
+      let currentEventSlide = 0;
+      const eventSlides = document.querySelectorAll(".events-recent-slide");
+      const eventDots = document.querySelectorAll(".events-recent-dot");
+
+      function showEventSlide(index) {
+        if (!eventSlides.length) return;
+
+        currentEventSlide = (index + eventSlides.length) % eventSlides.length;
+
+        eventSlides.forEach(function (slide, i) {
+          slide.classList.toggle("active", i === currentEventSlide);
+        });
+
+        eventDots.forEach(function (dot, i) {
+          dot.classList.toggle("active", i === currentEventSlide);
+        });
+      }
+
+      function changeEventSlide(direction) {
+        showEventSlide(currentEventSlide + direction);
+      }
+
+      window.showEventSlide = showEventSlide;
+      window.changeEventSlide = changeEventSlide;
+
+      setInterval(function () {
+        changeEventSlide(1);
+      }, 6500);
+
+      const navMenuToggle = document.getElementById("navMenuToggle");
+      const navPages = document.getElementById("navPages");
+      const navOverlay = document.getElementById("navOverlay");
+      const navClose = document.getElementById("navClose");
+
+      navMenuToggle.addEventListener("click", function () {
+        navPages.classList.add("open");
+        navOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeNavMenu() {
+        navPages.classList.remove("open");
+        navOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      navClose.addEventListener("click", closeNavMenu);
+
+      navOverlay.addEventListener("click", closeNavMenu);
+
+      navPages.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeNavMenu);
+      });
+    </script>
+  </body>
+</html>
