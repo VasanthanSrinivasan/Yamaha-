@@ -179,6 +179,651 @@
         font-size: 16px;
         font-weight: 700;
       }
+
+      /* =========================================================
+         PRODUCT.HTML ONLY - RESPONSIVE NAV + PRODUCTS
+         Does not modify footer or other pages.
+      ========================================================= */
+      .nav {
+        position: relative;
+        z-index: 1001;
+      }
+      .nav .nav-toggle,
+      .nav .nav-close {
+        display: none;
+      }
+      .nav-overlay {
+        display: none;
+      }
+      .page-banner {
+        min-height: 198px;
+        height: auto;
+        padding: 30px 16px;
+      }
+      .page-banner h1 {
+        font-size: clamp(38px, 5.2vw, 76px);
+        text-align: center;
+      }
+      .products-section {
+        padding: clamp(30px, 4vw, 55px) 3.1% clamp(45px, 6vw, 80px);
+      }
+      .section-title {
+        font-size: clamp(30px, 4vw, 56px);
+        margin-bottom: clamp(28px, 4vw, 55px);
+      }
+      .product-category {
+        margin-bottom: clamp(45px, 6vw, 85px);
+      }
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(24px, 3.5vw, 55px) 22px;
+      }
+      .product-image {
+        height: clamp(140px, 15vw, 190px);
+      }
+      .product-name {
+        font-size: clamp(18px, 1.8vw, 26px);
+        overflow-wrap: anywhere;
+      }
+      .product-tagline {
+        line-height: 1.5;
+      }
+      .product-actions {
+        height: clamp(48px, 5vw, 63px);
+      }
+      .find-more {
+        padding-left: clamp(12px, 2vw, 27px);
+        font-size: clamp(13px, 1.3vw, 17px);
+      }
+      .cart-button {
+        width: clamp(48px, 5.5vw, 74px);
+      }
+      /* Large TV / wide desktop */
+      @media (min-width: 2200px) {
+        .products-section {
+          max-width: 2300px;
+          margin-inline: auto;
+        }
+        .product-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 65px 30px;
+        }
+        .product-image {
+          height: 260px;
+        }
+        .product-name {
+          font-size: 32px;
+        }
+        .find-more {
+          font-size: 20px;
+        }
+      }
+      @media (min-width: 1500px) and (max-width: 2199px) {
+        .product-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 45px 26px;
+        }
+        .product-image {
+          height: 220px;
+        }
+      }
+      /* Laptop / smaller desktop */
+      @media (min-width: 1200px) and (max-width: 1499px) {
+        .product-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 38px 20px;
+        }
+      }
+      /* Tablet and foldables in landscape */
+      @media (min-width: 769px) and (max-width: 1199px) {
+        .nav {
+          padding-inline: 20px;
+        }
+        .nav-pages ul {
+          gap: clamp(8px, 1.2vw, 18px);
+        }
+        .nav-pages a {
+          font-size: 13px;
+        }
+        .search-nav {
+          gap: 10px;
+        }
+        .search-nav a,
+        .search-nav button {
+          font-size: 13px;
+        }
+        .product-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 38px 18px;
+        }
+        .product-image {
+          height: 190px;
+        }
+      }
+      /* Off-canvas navigation for phones, small screens and portrait foldables */
+      @media (max-width: 768px) {
+        body.nav-drawer-open {
+          overflow: hidden;
+        }
+        .nav {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 16px;
+        }
+        .nav .logo img {
+          max-width: 150px;
+          height: auto;
+        }
+        .nav .nav-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border: 0;
+          background: transparent;
+          color: inherit;
+          font-size: 24px;
+          cursor: pointer;
+          order: 3;
+        }
+        .nav .nav-pages {
+          position: fixed;
+          top: 0;
+          right: 0;
+          width: min(82vw, 340px);
+          height: 100dvh;
+          background: #fff;
+          color: #111;
+          z-index: 1003;
+          padding: 75px 24px 30px;
+          overflow-y: auto;
+          transform: translateX(110%);
+          visibility: hidden;
+          transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
+          box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+        }
+        .nav .nav-pages.open {
+          transform: translateX(0);
+          visibility: visible;
+        }
+        .nav .nav-pages ul {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          list-style: none;
+        }
+        .nav .nav-pages li {
+          width: 100%;
+          border-bottom: 1px solid #e7e7e7;
+        }
+        .nav .nav-pages a {
+          display: block;
+          padding: 14px 4px;
+          font-size: 16px;
+        }
+        .nav .nav-close {
+          display: flex;
+          position: absolute;
+          top: 18px;
+          right: 20px;
+          width: 40px;
+          height: 40px;
+          border: 0;
+          background: transparent;
+          color: #111;
+          font-size: 24px;
+          cursor: pointer;
+        }
+        .nav .search-nav {
+          margin-left: auto;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .nav .search-nav button {
+          font-size: 14px;
+        }
+        .nav .search-nav a {
+          font-size: 12px;
+          white-space: nowrap;
+        }
+        .nav-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.48);
+          z-index: 1002;
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+        }
+        .nav-overlay.open {
+          opacity: 1;
+          visibility: visible;
+        }
+        .page-banner {
+          min-height: 140px;
+        }
+        .page-banner h1 {
+          font-size: clamp(36px, 9vw, 55px);
+          letter-spacing: -1px;
+        }
+        .products-section {
+          padding: 35px 5% 55px;
+        }
+        .section-title {
+          font-size: clamp(30px, 7vw, 42px);
+          margin-bottom: 32px;
+          letter-spacing: 0;
+        }
+        .product-category {
+          margin-bottom: 55px;
+        }
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 36px 16px;
+        }
+        .product-image {
+          height: clamp(125px, 28vw, 190px);
+          margin-bottom: 12px;
+        }
+        .product-name {
+          font-size: clamp(17px, 4vw, 21px);
+          gap: 5px;
+        }
+        .bluetooth {
+          width: 19px;
+          height: 19px;
+          font-size: 10px;
+          flex-shrink: 0;
+        }
+        .product-tagline {
+          font-size: 11px;
+          min-height: 35px;
+          margin-bottom: 12px;
+        }
+        .product-actions {
+          height: 48px;
+        }
+        .find-more {
+          padding-left: 12px;
+          font-size: 14px;
+        }
+        .cart-button {
+          width: 48px;
+          font-size: 18px;
+        }
+      }
+      @media (max-width: 480px) {
+        .nav {
+          padding: 10px 12px;
+        }
+        .nav .logo img {
+          max-width: 115px;
+        }
+        .nav .search-nav {
+          gap: 5px;
+        }
+        .nav .search-nav button {
+          padding: 6px 9px;
+        }
+        .nav .search-nav a {
+          font-size: 10px;
+        }
+        .products-section {
+          padding-inline: 4%;
+        }
+        .product-grid {
+          gap: 30px 12px;
+        }
+        .product-image {
+          height: clamp(115px, 32vw, 155px);
+        }
+        .product-name {
+          font-size: 16px;
+          line-height: 1.3;
+        }
+        .product-tagline {
+          font-size: 10px;
+        }
+        .find-more {
+          padding-left: 9px;
+          font-size: 12px;
+        }
+        .cart-button {
+          width: 42px;
+          font-size: 16px;
+        }
+        .click-now {
+          width: 35px;
+          height: 95px;
+        }
+        .click-now span {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 360px) {
+        .nav .logo img {
+          max-width: 95px;
+        }
+        .nav .search-nav a {
+          max-width: 82px;
+        }
+        .product-grid {
+          gap: 26px 10px;
+        }
+        .product-image {
+          height: 110px;
+        }
+        .product-name {
+          font-size: 14px;
+        }
+        .find-more {
+          font-size: 11px;
+        }
+        .cart-button {
+          width: 36px;
+        }
+      }
+      /* ================================
+   CLICK NOW - RESPONSIVE FIX
+================================ */
+
+      .click-now {
+        top: 50%;
+        right: 0;
+
+        transform: translateY(-50%);
+
+        width: 42px;
+        height: 110px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        z-index: 900;
+
+        border-radius: 6px 0 0 6px;
+
+        text-decoration: none;
+      }
+
+      .click-now span {
+        display: block;
+
+        transform: rotate(-90deg);
+
+        white-space: nowrap;
+        text-align: center;
+
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .click-now {
+          width: 36px;
+          height: 95px;
+          top: 50%;
+        }
+
+        .click-now span {
+          font-size: 13px;
+        }
+      }
+
+      /* SMALL MOBILE */
+      @media (max-width: 480px) {
+        .click-now {
+          width: 32px;
+          height: 85px;
+        }
+
+        .click-now span {
+          font-size: 12px;
+        }
+      }
+
+      /* VERY SMALL PHONES */
+      @media (max-width: 360px) {
+        .click-now {
+          width: 28px;
+          height: 78px;
+        }
+
+        .click-now span {
+          font-size: 11px;
+        }
+      }
+      .click-now {
+        position: fixed;
+        right: 0;
+        top: 45%;
+        width: 47px;
+        height: 118px;
+        background: #0909db;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 900;
+        border-radius: 6px 0 0 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+      @media (max-width: 360px) {
+        .nav {
+          padding: 9px 12px;
+        }
+
+        .nav .logo img {
+          width: 100px;
+        }
+
+        .nav .nav-toggle {
+          width: 40px;
+          height: 40px;
+          font-size: 21px;
+        }
+
+        .nav .nav-pages {
+          width: min(90%, 300px);
+        }
+      }
+      @media (max-width: 480px) {
+        .nav {
+          padding: 10px 14px;
+        }
+
+        .nav .logo img {
+          width: 115px;
+        }
+
+        .nav .nav-toggle {
+          width: 42px;
+          height: 42px;
+          font-size: 22px;
+        }
+
+        .nav .nav-pages {
+          width: min(88%, 320px);
+          padding: 72px 20px 25px;
+        }
+      }
+      /* ================================
+   MOBILE NAVBAR - CLEAN ALIGNMENT
+================================ */
+
+      @media (max-width: 768px) {
+        body.nav-drawer-open {
+          overflow: hidden;
+        }
+
+        .nav {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 12px 18px;
+          position: relative;
+        }
+
+        /* LOGO */
+        .nav .logo {
+          display: flex;
+          align-items: center;
+          flex-shrink: 0;
+        }
+
+        .nav .logo img {
+          width: 140px;
+          max-width: 100%;
+          height: auto;
+          display: block;
+        }
+
+        /* HAMBURGER */
+        .nav .nav-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 46px;
+          height: 46px;
+          flex-shrink: 0;
+          border: none;
+          background: transparent;
+          color: #111;
+          font-size: 24px;
+          cursor: pointer;
+          margin-left: auto;
+        }
+
+        /* HIDE SEARCH / LOGIN FROM HEADER ON MOBILE */
+        .nav .search-nav {
+          display: none;
+        }
+
+        /* OFF-CANVAS DRAWER */
+        .nav .nav-pages {
+          position: fixed;
+          top: 0;
+          right: 0;
+
+          width: min(85%, 340px);
+          height: 100vh;
+          height: 100dvh;
+
+          background: #fff;
+          color: #111;
+
+          z-index: 1003;
+
+          padding: 75px 24px 30px;
+
+          overflow-y: auto;
+
+          transform: translateX(100%);
+          visibility: hidden;
+
+          transition:
+            transform 0.35s ease,
+            visibility 0.35s ease;
+
+          box-shadow: -8px 0 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav .nav-pages.open {
+          transform: translateX(0);
+          visibility: visible;
+        }
+
+        /* MENU LIST */
+        .nav .nav-pages ul {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+
+          width: 100%;
+          gap: 0;
+
+          list-style: none;
+        }
+
+        .nav .nav-pages li {
+          width: 100%;
+          border-bottom: 1px solid #e8e8e8;
+        }
+
+        .nav .nav-pages a {
+          display: flex;
+          align-items: center;
+
+          width: 100%;
+
+          padding: 15px 5px;
+
+          font-size: 16px;
+          text-decoration: none;
+        }
+
+        /* CLOSE BUTTON */
+        .nav .nav-close {
+          display: flex;
+
+          align-items: center;
+          justify-content: center;
+
+          position: absolute;
+          top: 18px;
+          right: 18px;
+
+          width: 42px;
+          height: 42px;
+
+          border: none;
+          background: transparent;
+
+          color: #111;
+          font-size: 25px;
+
+          cursor: pointer;
+        }
+
+        /* OVERLAY */
+        .nav-overlay {
+          display: block;
+
+          position: fixed;
+          inset: 0;
+
+          background: rgba(0, 0, 0, 0.5);
+
+          z-index: 1002;
+
+          opacity: 0;
+          visibility: hidden;
+
+          transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+        }
+
+        .nav-overlay.open {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
     </style>
   </head>
 
@@ -187,14 +832,26 @@
      NAVIGATION
 ========================================================= -->
 
-      <nav class="nav">
+    <nav class="nav">
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
       <div class="logo">
         <img src="images/logo.png" alt="Yamaha Logo" />
       </div>
 
       <div class="nav-pages">
+        <button class="nav-close" type="button" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
         <ul>
           <li><a href="./index.html">Home</a></li>
+          <li><a href="./product.html">Products</a></li>
           <li><a href="./dealer.html">Dealers</a></li>
           <li><a href="./services.html">Services</a></li>
           <li><a href="./events.html">Events</a></li>
@@ -210,7 +867,7 @@
         <a href="./login.html">Login / SignUp</a>
       </div>
     </nav>
-
+    <div class="nav-overlay" aria-hidden="true"></div>
 
     <!-- =========================
      PAGE BANNER
@@ -619,10 +1276,7 @@
 
           <div class="product-card">
             <div class="product-image">
-              <img
-                src="images/PS3.webp"
-                alt="RayZR Street Rally 125 Fi"
-              />
+              <img src="images/PS3.webp" alt="RayZR Street Rally 125 Fi" />
             </div>
 
             <h3 class="product-name">
@@ -740,14 +1394,6 @@
         </div>
       </section>
     </main>
-
-    <!-- =========================
-     FLOATING BUTTON
-========================= -->
-
-    <a href="#" class="click-now">
-      <span>Click Now</span>
-    </a>
 
     <!-- =========================================================
      YAMAHA FOOTER
@@ -994,5 +1640,35 @@
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        const nav = document.querySelector(".nav");
+        const drawer = document.querySelector(".nav-pages");
+        const openButton = document.querySelector(".nav-toggle");
+        const closeButton = document.querySelector(".nav-close");
+        const overlay = document.querySelector(".nav-overlay");
+        const openDrawer = () => {
+          drawer.classList.add("open");
+          overlay.classList.add("open");
+          document.body.classList.add("nav-drawer-open");
+          openButton.setAttribute("aria-expanded", "true");
+        };
+        const closeDrawer = () => {
+          drawer.classList.remove("open");
+          overlay.classList.remove("open");
+          document.body.classList.remove("nav-drawer-open");
+          openButton.setAttribute("aria-expanded", "false");
+        };
+        openButton.addEventListener("click", openDrawer);
+        closeButton.addEventListener("click", closeDrawer);
+        overlay.addEventListener("click", closeDrawer);
+        drawer
+          .querySelectorAll("a")
+          .forEach((link) => link.addEventListener("click", closeDrawer));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeDrawer();
+        });
+      })();
+    </script>
   </body>
 </html>

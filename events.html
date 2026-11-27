@@ -59,6 +59,10 @@
        YAMAHA EVENTS VIDEO
        ========================= */
 
+      /* =========================
+   YAMAHA EVENTS VIDEO
+========================= */
+
       .events-video-section {
         min-height: 680px;
         display: grid;
@@ -89,29 +93,25 @@
 
       .events-video-frame {
         position: relative;
+        width: 100%;
         min-height: 680px;
         overflow: hidden;
         background: #000;
       }
 
-      .events-video-frame iframe {
+      .events-video-frame video {
         width: 100%;
-        height: 100%;
-        min-height: 680px;
+        height: 680px;
         display: block;
-        border: 0;
-      }
-
-      .events-video-fallback {
-        display: none;
-        width: 100%;
-        height: 100%;
         object-fit: cover;
+        border: 0;
+        background: #000;
       }
-      /* =========================
-   EVENT LINEUP
-   ========================= */
-
+      /*=======================
+        EVENT
+        LINEUP
+        =========================
+        */
       .events-lineup {
         padding: 78px 5vw 82px;
         background: #ffffff;
@@ -889,6 +889,49 @@
           height: 105px;
         }
       }
+
+      @media (max-width: 1100px) {
+        .events-video-section {
+          grid-template-columns: 150px minmax(0, 1fr);
+        }
+
+        .events-video-title h1 {
+          font-size: 34px;
+        }
+
+        .events-video-frame video {
+          height: 630px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .events-video-section {
+          display: block;
+        }
+
+        .events-video-title {
+          min-height: 100px;
+          padding: 25px;
+        }
+
+        .events-video-title h1 {
+          writing-mode: horizontal-tb;
+          transform: none;
+          font-size: 36px;
+        }
+
+        .events-video-frame {
+          min-height: unset;
+          height: auto;
+        }
+
+        .events-video-frame video {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16 / 9;
+          object-fit: contain;
+        }
+      }
     </style>
   </head>
 
@@ -902,6 +945,7 @@
       <div class="nav-pages">
         <ul>
           <li><a href="./index.html">Home</a></li>
+          <li><a href="./product.html">Products</a></li>
           <li><a href="./dealer.html">Dealers</a></li>
           <li><a href="./services.html">Services</a></li>
           <li><a href="./events.html">Events</a></li>
@@ -932,24 +976,16 @@
         </div>
 
         <div class="events-video-frame">
-          <iframe
+          <video
             width="560"
             height="315"
-            src="https://www.youtube.com/embed/8u6spJWb9Do?si=-pfs1KAgSAMzZt_x"
-            title="YouTube video player"
-            frameborder="0"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-              web-share;
-            "
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+            controls
+            playsinline
+            preload="metadata"
+          >
+            <source src="videos/eventsvideo.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
         </div>
       </section>
 
